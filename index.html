@@ -1013,7 +1013,7 @@
     /* Chapter 04: Calm Editorial Notes + Responsive Sticky Tables */
     .essay-toc {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 0.9rem;
       margin-block-end: 1.5rem;
     }
@@ -1605,7 +1605,7 @@
 
       <search aria-label="按领域筛选工程卡片">
         <div class="filter-pills" id="proj-filters">
-          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">全部 (7)</button>
+          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">全部 (8)</button>
           <button type="button" class="chip-btn" data-filter="ranking" aria-pressed="false">推荐与检索</button>
           <button type="button" class="chip-btn" data-filter="agent" aria-pressed="false">智能体记忆与工具</button>
           <button type="button" class="chip-btn" data-filter="systems" aria-pressed="false">确定性状态机</button>
@@ -1761,6 +1761,27 @@
             </details>
           </div>
         </article>
+
+        <article class="bento-card project-tile reveal-item" id="precoach-skill" data-category="agent">
+          <div class="proj-head">
+            <span class="proj-eyebrow">开源工具 · 演讲排练工作台 &amp; Agent Skill</span>
+            <h3>preCoach</h3>
+            <p class="proj-tagline">零依赖 Python 编译单文件离线提词器，支持双语切换、语音跟读与 Q&amp;A 自测。</p>
+          </div>
+          <div class="proj-stat">
+            <strong class="num">3 / 3</strong>
+            <span>零依赖单测与 JS 语法 CI 校验 · 开源 Agent Skill</span>
+          </div>
+          <div class="proj-foot">
+            <details class="apple-details">
+              <summary>技术机制与验证边界</summary>
+              <div class="details-content-inner">
+                <ul><li>纯 Python 标准库将结构化 Markdown 演讲稿编译为离线单文件 HTML，原生适配笔记本“左 Slide + 右提词器”窄屏分屏。</li><li>内置随 5/3 分钟模式自适应变色的秒表、<code>[可略]</code> 句段裁剪重算、浏览器 Web Speech 慢/常速跟读、Q&amp;A 遮罩自测与 macOS 台前调度分组指南。</li><li>边界说明：已配置 GitHub Actions CI、GitHub Pages 在线交互 Demo 与独立工程博客。</li></ul>
+                <p class="proj-cta"><a href="https://zou-zhongyuan.github.io/preCoach/" target="_blank" rel="noopener">在线展示与技术博客 ↗</a> &nbsp;·&nbsp; <a href="https://zou-zhongyuan.github.io/preCoach/demo.html" target="_blank" rel="noopener">体验 Demo ↗</a> &nbsp;·&nbsp; <a href="https://github.com/Zou-Zhongyuan/preCoach" target="_blank" rel="noopener">GitHub 源码 ↗</a></p>
+              </div>
+            </details>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1783,6 +1804,10 @@
         <a href="#article-bva-49-50-51">
           <small>NOTE 03 · SOFTWARE QUALITY</small>
           <strong>用 49、50、51 检查边界条件 →</strong>
+        </a>
+        <a href="https://zou-zhongyuan.github.io/preCoach/#blog" target="_blank" rel="noopener">
+          <small>NOTE 04 · AGENT SKILL · PRECOACH</small>
+          <strong>从一次上台排练到开源双屏提词 Skill ↗</strong>
         </a>
       </nav>
 
