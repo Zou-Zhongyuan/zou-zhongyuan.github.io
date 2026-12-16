@@ -21,17 +21,37 @@ section{margin-bottom:2.5rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:1rem}
 article{padding:1.3rem;border:1px solid var(--line);border-radius:1rem;background:var(--panel);scroll-margin-top:1rem}
 article p:last-child{margin-bottom:0}
+article:target{outline:2px solid var(--accent);outline-offset:3px}
+#project-search{width:100%;max-width:32rem;background:var(--panel);color:inherit;font:inherit;border:1px solid var(--line);border-radius:.6rem;padding:.65rem .9rem}
+#search-status{margin:.5rem 0;color:var(--accent)}
+[hidden]{display:none!important}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
-<nav aria-label="主导航"><a href="./">Zhongyuan Zou</a><a href="#featured">精选作品</a><a href="#prototypes">工程原型</a><a href="#research">研究记录</a><a href="https://github.com/Zou-Zhongyuan">GitHub</a></nav>
+<nav aria-label="主导航"><a href="./">Zhongyuan Zou</a><a href="#featured">精选作品</a><a href="#apps">应用与游戏</a><a href="#prototypes">工程原型</a><a href="#research">研究记录</a><a href="https://github.com/Zou-Zhongyuan">GitHub</a></nav>
 <main>
-<header><h1>作品档案</h1><p>推荐系统评测、后端工作流与智能体实验。项目使用 AI 辅助开发，下面列出已经留下的验证证据。</p></header>
+<header><h1>作品档案</h1><p>从排序实验到校园游戏。这里收录项目源码、可运行的示例和研究记录。部分项目使用 AI 辅助开发。</p></header>
+<div id="search-box" hidden role="search">
+<label for="project-search">搜索作品</label><br>
+<input id="project-search" type="search" placeholder="输入项目名、技术或关键词" autocomplete="off" aria-describedby="search-status">
+<p id="search-status" role="status" aria-live="polite"></p>
+</div>
 <section id="featured" aria-labelledby="featured-title">
 <h2 id="featured-title">精选作品</h2>
 <div class="grid">
 <article id="ranklab"><h3>RankLab</h3><p>同一套重排在 MovieLens 1M 全候选评测把 NDCG@10 从 0.26695 提到 0.28819，换成抽样候选后从 0.76598 降到 0.72407。</p><p>按全局时间切分训练、验证和测试。结果取 3 个种子、每个种子 1,486 名用户的均值。案例解释候选池、重排和离线结果的适用范围。</p><p><a href="./#article-rank-inversion">读案例</a> · <a href="./#ranklab">探索图表</a></p></article>
-<article id="checkout"><h3>Campus Checkout</h3><p>把校园外卖课程设计里的结账流程提炼为可执行的 Python 状态机，将订单履约与资金状态拆开。</p><p>16 项单元测试覆盖拒单退款、重复事件、不同载荷复用事件 ID 和错序回调。公开仓库提供独立示例。</p><p><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">源码与测试</a> · <a href="./#article-payment-acceptance">读设计笔记</a></p></article>
+<article id="checkout"><h3>Campus Checkout</h3><p>把校园外卖课程设计里的结账流程提炼为可执行的 Python 状态机，将订单履约与资金状态拆开。</p><p>单元测试覆盖拒单退款、重复事件、不同载荷复用事件 ID 和错序回调。公开仓库提供独立示例。</p><p><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">源码与测试</a> · <a href="./#article-payment-acceptance">读设计笔记</a></p></article>
+</div>
+</section>
+<section id="apps" aria-labelledby="apps-title">
+<h2 id="apps-title">应用与游戏</h2>
+<div class="grid">
+<article id="airtrackpad" data-keywords="Swift · iPhone 与 Mac"><h3>AirTrackpad</h3><p>用 iPhone 当 Mac 触控板。三指拖动时可以短暂抬手，换个位置接着拖。</p><p><a href="https://zou-zhongyuan.github.io/AirTrackpad/">手势演示 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/AirTrackpad">GitHub 源码 ↗</a></p></article>
+<article id="campus-rush" data-keywords="Unity · 校园配送游戏"><h3>Campus Rush</h3><p>从 D6 餐厅出发，把两单送往同一宿舍，或分给两名骑手抢时间。</p><p><a href="https://github.com/Zou-Zhongyuan/Campus-Rush/releases/latest">下载游戏 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/Campus-Rush">GitHub 源码 ↗</a></p></article>
+<article id="doc-preview" data-keywords="MCP App · 文档预览"><h3>Antigravity Doc Preview</h3><p>在编辑器侧栏切换同名 Word 和 PDF，核对原稿和导出结果。</p><p><a href="https://zou-zhongyuan.github.io/antigravity-doc-preview/">交互演示 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/antigravity-doc-preview">GitHub 源码 ↗</a></p></article>
+<article id="toolkit" data-keywords="Python · 文档与自动化"><h3>Antigravity Toolkit</h3><p>把 Markdown 生成 Word，或在已有模板中定位题目并填入内容。</p><p><a href="https://github.com/Zou-Zhongyuan/antigravity-toolkit/tree/main/skills/docx-builder">生成器说明 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/antigravity-toolkit">GitHub 源码 ↗</a></p></article>
+<article id="precoach"><h3>preCoach</h3><p>用 Python 将双语讲稿转成离线 HTML，切换长短稿、练习发音和问答。</p><p><a href="https://zou-zhongyuan.github.io/preCoach/demo.html">打开排练示例 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/preCoach">GitHub 源码 ↗</a></p></article>
 </div>
 </section>
 <section id="prototypes" aria-labelledby="prototype-title">
@@ -50,5 +70,41 @@ article p:last-child{margin-bottom:0}
 </div>
 </section>
 </main>
+<script>
+  const input = document.querySelector('#project-search');
+  const statusLine = document.querySelector('#search-status');
+  const sections = [...document.querySelectorAll('main section')];
+  const cards = [...document.querySelectorAll('main article')];
+  function searchProjects() {
+    const query = input.value.trim().toLowerCase();
+    let count = 0;
+    for (const card of cards) {
+      const text = [card.textContent, card.dataset.keywords, card.id].join(' ').toLowerCase();
+      card.hidden = !text.includes(query);
+      if (!card.hidden) count++;
+    }
+    for (const section of sections) {
+      section.hidden = !section.querySelector('article:not([hidden])');
+    }
+    statusLine.textContent = count ? `显示 ${count} / ${cards.length} 个项目` : '没有匹配的项目。请更换关键词或清空搜索。';
+  }
+  function clearSearch() {
+    input.value = '';
+    searchProjects();
+  }
+  document.querySelector('#search-box').hidden = false;
+  input.addEventListener('input', searchProjects);
+  document.querySelector('nav').addEventListener('click', event => {
+    if (event.target.closest('a[href^="#"]')) clearSearch();
+  });
+  window.addEventListener('hashchange', () => {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target && target.closest('[hidden]')) {
+      clearSearch();
+      target.scrollIntoView();
+    }
+  });
+  searchProjects();
+</script>
 </body>
 </html>

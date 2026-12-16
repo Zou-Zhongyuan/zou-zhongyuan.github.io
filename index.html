@@ -1322,7 +1322,7 @@
         <p>tiktoken o200k_base 揭示 JSON 转义与 ChatML 框架对 800-token 裸证据上限的隐性超支。</p>
       </article>
       <article class="bento-card stat-tile span-7 reveal-item">
-        <span class="tile-kicker">5 项代码套件 · 确定性单元测试全通</span>
+        <span class="tile-kicker">5 项代码套件 · 首轮测试记录</span>
         <div class="tile-figure num">71 / 71</div>
         <p>覆盖 RankLab(8)、AgentMemoryLab(11)、ToolForge(16)、ForgePilot(20) 与公开仓库 Campus Checkout(16) 的防泄漏、CAS 审批与状态机断言，严格隔离未执行阶段。</p>
       </article>
@@ -1605,9 +1605,10 @@
 
       <search aria-label="按领域筛选工程卡片">
         <div class="filter-pills" id="proj-filters">
-          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">全部 (8)</button>
+          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">全部 (12)</button>
           <button type="button" class="chip-btn" data-filter="ranking" aria-pressed="false">推荐与检索</button>
           <button type="button" class="chip-btn" data-filter="agent" aria-pressed="false">智能体记忆与工具</button>
+          <button type="button" class="chip-btn" data-filter="apps" aria-pressed="false">应用与游戏</button>
           <button type="button" class="chip-btn" data-filter="systems" aria-pressed="false">确定性状态机</button>
           <button type="button" class="chip-btn" data-filter="research" aria-pressed="false">综述与前沿探针</button>
         </div>
@@ -1643,8 +1644,8 @@
             <p class="proj-tagline">订单履约与支付结算解耦、幂等吸收与乱序回调对账。</p>
           </div>
           <div class="proj-stat">
-            <strong class="num">16 / 16</strong>
-            <span>Python 标准库零依赖单测 · 公开 GitHub 源码</span>
+            <strong class="num">2 条状态线</strong>
+            <span>订单履约与支付结算分别记录</span>
           </div>
           <div class="proj-foot">
             <details class="apple-details">
@@ -1762,15 +1763,99 @@
           </div>
         </article>
 
-        <article class="bento-card project-tile reveal-item" id="precoach-skill" data-category="agent">
+        <article class="bento-card project-tile reveal-item" id="airtrackpad" data-category="apps">
+          <div class="proj-head">
+            <span class="proj-eyebrow">Swift · iPhone 与 Mac</span>
+            <h3>AirTrackpad</h3>
+            <p class="proj-tagline">用 iPhone 当 Mac 触控板。三指拖动时可以短暂抬手，换个位置接着拖。</p>
+          </div>
+          <div class="proj-stat">
+            <strong>Swift 6</strong>
+            <span>菜单栏应用和手机浏览器通过局域网通信</span>
+          </div>
+          <div class="proj-foot">
+            <details class="apple-details">
+              <summary>项目介绍与入口</summary>
+              <div class="details-content-inner">
+                <p>Mac 端处理指针移动和滚动，手机端区分点击、拖动、缩放和多指手势。菜单栏二维码用于配对。</p>
+                <p class="proj-cta"><a href="https://zou-zhongyuan.github.io/AirTrackpad/">手势演示 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/AirTrackpad">GitHub 源码 ↗</a></p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="bento-card project-tile reveal-item" id="campus-rush" data-category="apps">
+          <div class="proj-head">
+            <span class="proj-eyebrow">Unity · 校园配送游戏</span>
+            <h3>Campus Rush</h3>
+            <p class="proj-tagline">从 D6 餐厅出发，把两单送往同一宿舍，或分给两名骑手抢时间。</p>
+          </div>
+          <div class="proj-stat">
+            <strong>3 个班次</strong>
+            <span>宿舍配送、午餐高峰、晚餐高峰</span>
+          </div>
+          <div class="proj-foot">
+            <details class="apple-details">
+              <summary>项目介绍与入口</summary>
+              <div class="details-content-inner">
+                <p>在厦大马来西亚分校的像素地图上规划路线。桥上拥堵会改变送达时间，使用同一个种子可以重玩无尽模式的订单。</p>
+                <p class="proj-cta"><a href="https://github.com/Zou-Zhongyuan/Campus-Rush/releases/latest">下载游戏 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/Campus-Rush">GitHub 源码 ↗</a></p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="bento-card project-tile reveal-item" id="doc-preview" data-category="apps">
+          <div class="proj-head">
+            <span class="proj-eyebrow">MCP App · 文档预览</span>
+            <h3>Antigravity Doc Preview</h3>
+            <p class="proj-tagline">在编辑器侧栏切换同名 Word 和 PDF，核对原稿和导出结果。</p>
+          </div>
+          <div class="proj-stat">
+            <strong>32 MiB</strong>
+            <span>Word 文档支持分块加载</span>
+          </div>
+          <div class="proj-foot">
+            <details class="apple-details">
+              <summary>项目介绍与入口</summary>
+              <div class="details-content-inner">
+                <p>浏览文档目录、查找正文、切换工作表或查看演讲备注。不同格式需要的本地转换工具列在安装说明里。</p>
+                <p class="proj-cta"><a href="https://zou-zhongyuan.github.io/antigravity-doc-preview/">交互演示 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/antigravity-doc-preview">GitHub 源码 ↗</a></p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="bento-card project-tile reveal-item" id="toolkit" data-category="apps">
+          <div class="proj-head">
+            <span class="proj-eyebrow">Python · 文档与自动化</span>
+            <h3>Antigravity Toolkit</h3>
+            <p class="proj-tagline">把 Markdown 生成 Word，或在已有模板中定位题目并填入内容。</p>
+          </div>
+          <div class="proj-stat">
+            <strong>DOCX</strong>
+            <span>检查结构、生成文档、回填模板</span>
+          </div>
+          <div class="proj-foot">
+            <details class="apple-details">
+              <summary>项目介绍与入口</summary>
+              <div class="details-content-inner">
+                <p>命令行工具可以列出段落和表格，按锚点插入内容并检查生成的文档。仓库另有插件更新工具和 macOS 自动化示例。</p>
+                <p class="proj-cta"><a href="https://github.com/Zou-Zhongyuan/antigravity-toolkit/tree/main/skills/docx-builder">生成器说明 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/antigravity-toolkit">GitHub 源码 ↗</a></p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="bento-card project-tile reveal-item" id="precoach-skill" data-category="apps">
           <div class="proj-head">
             <span class="proj-eyebrow">开源工具 · 演讲排练工作台 &amp; Agent Skill</span>
             <h3>preCoach</h3>
             <p class="proj-tagline">零依赖 Python 编译单文件离线提词器，支持双语切换、语音跟读与 Q&amp;A 自测。</p>
           </div>
           <div class="proj-stat">
-            <strong class="num">3 / 3</strong>
-            <span>零依赖单测与 JS 语法 CI 校验 · 开源 Agent Skill</span>
+            <strong class="num">单文件 HTML</strong>
+            <span>用浏览器打开，离线练习</span>
           </div>
           <div class="proj-foot">
             <details class="apple-details">
@@ -1946,7 +2031,7 @@
               </tbody>
             </table>
           </div>
-          <p>配合按 <code>event_id</code> 校验载荷摘要的幂等守卫与事务外盒（Transactional Outbox），即使网关重复投递或先达拒单后到付款确认，状态机依然收敛至一致终态。完整可执行实现与 16 项自动化测试见公开仓库 <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow" target="_blank" rel="noopener">Campus Checkout ↗</a>。</p>
+          <p>示例按 <code>event_id</code> 检查事件类型和内容。先到的拒单事件会被拒绝且保留重试机会，付款确认后，调用方可以用同一 ID 再次提交。这里模拟单进程内的事件处理，未接入支付网关或事务外盒。实现和测试见 <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow" target="_blank" rel="noopener">Campus Checkout ↗</a>。</p>
         </article>
 
         <article class="bento-card essay-card" id="article-bva-49-50-51" aria-labelledby="e3-title">
@@ -2382,13 +2467,15 @@ assert export_status(51) == (False, 0, False)</code></pre>
       const bar = document.querySelector('#proj-filters');
       const cards = Array.from(document.querySelectorAll('.project-tile[data-category]'));
 
-      function filter(cat) {
+      bar.querySelector('[data-filter="all"]').textContent = `全部 (${cards.length})`;
+
+      function filter(cat, animate = true) {
         for (const b of bar.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.filter === cat));
         const apply = () => {
           for (const c of cards) c.hidden = cat !== 'all' && c.dataset.category !== cat;
         };
         const grid = document.querySelector('.project-grid');
-        if (grid && grid.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        if (animate && grid && grid.startViewTransition && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
           grid.startViewTransition(apply);
         } else {
           apply();
@@ -2404,7 +2491,7 @@ assert export_status(51) == (False, 0, False)</code></pre>
         const id = location.hash.slice(1);
         const card = cards.find(c => c.id === id);
         if (!card) return;
-        if (card.hidden) filter('all');
+        if (card.hidden) filter('all', false);
         const d = card.querySelector('details');
         if (d) d.open = true;
         card.scrollIntoView({ block: 'nearest' });
