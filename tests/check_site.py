@@ -63,6 +63,10 @@ class SiteTests(unittest.TestCase):
         def archives(page):
             return [url for url in page.links if "/releases/download/" in url]
 
+        for name in ("index.html", "projects.html"):
+            with self.subTest(page=name):
+                self.assertIn(SITE + "Campus-Rush/", self.pages[name].links)
+                self.assertIn(SITE + "AirTrackpad/#quickstart", self.pages[name].links)
         urls = archives(self.pages["index.html"])
         self.assertCountEqual(urls, archives(self.pages["projects.html"]))
         self.assertEqual(len(urls), len(set(urls)))
@@ -74,7 +78,7 @@ class SiteTests(unittest.TestCase):
             self.assertEqual((owner, releases, download), ("Zou-Zhongyuan", "releases", "download"))
             self.assertRegex(tag, r"^v[0-9]+[.][0-9]+[.][0-9]+$")
             self.assertIn(tag, filename)
-            self.assertTrue(filename.endswith(".zip"))
+            self.assertTrue(filename.endswith(".dmg" if repo == "AirTrackpad" else ".zip"))
             by_repo[repo] += 1
         self.assertEqual(by_repo, {"AirTrackpad": 1, "Campus-Rush": 2, "preCoach": 1,
                                    "antigravity-doc-preview": 1, "antigravity-toolkit": 1})
