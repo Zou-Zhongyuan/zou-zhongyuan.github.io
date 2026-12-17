@@ -59,6 +59,28 @@ class SiteTests(unittest.TestCase):
                     if link.fragment:
                         self.assertIn(link.fragment, self.pages[path].ids)
 
+    def test_downloads_match_on_both_pages(self):
+        def archives(page):
+            return [url for url in page.links if "/releases/download/" in url]
+
+        urls = archives(self.pages["index.html"])
+        self.assertCountEqual(urls, archives(self.pages["projects.html"]))
+        self.assertEqual(len(urls), len(set(urls)))
+        by_repo = Counter()
+        for url in urls:
+            parsed = urlsplit(url)
+            self.assertEqual((parsed.scheme, parsed.netloc), ("https", "github.com"))
+            _, owner, repo, releases, download, tag, filename = parsed.path.split("/")
+            self.assertEqual((owner, releases, download), ("Zou-Zhongyuan", "releases", "download"))
+            self.assertRegex(tag, r"^v[0-9]+[.][0-9]+[.][0-9]+$")
+            self.assertIn(tag, filename)
+            self.assertTrue(filename.endswith(".zip"))
+            by_repo[repo] += 1
+        self.assertEqual(by_repo, {"AirTrackpad": 1, "Campus-Rush": 2, "preCoach": 1,
+                                   "antigravity-doc-preview": 1, "antigravity-toolkit": 1})
+        for platform in ("_macOS.zip", "_Windows_x64.zip"):
+            self.assertTrue(any("/Campus-Rush/" in url and url.endswith(platform) for url in urls))
+
     def test_filters_and_public_repository_links(self):
         home = self.pages["index.html"]
         self.assertEqual(home.categories | {"all"}, home.filters)
