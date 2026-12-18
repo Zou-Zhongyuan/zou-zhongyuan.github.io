@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campus Checkout · 回调历史辨识实验</title>
-<meta name="description" content="从 46 种提交历史、137,560 条事件序列和 SQLite 进程中断实验，复现回调重放、冲突与恢复的差异。">
+<meta name="description" content="对照四个开源幂等库的六种配置，分析 BPI 2019 与 UCI Online Retail II 记录，并复现本地订单模型的回调、冲突和恢复实验。">
 <link rel="stylesheet" href="../lab.css">
 <style>
 .probes { display:grid; grid-template-columns: auto repeat(6,minmax(0,1fr)); gap: 6px; text-align: center; align-items: center; font: 13px var(--mono) }
@@ -22,8 +22,57 @@
   .probes span { font-size:11px }
   .witness { font-size:13px }
 }
+#compare-selected { display:inline-block; margin-top:8px }
+.study-index { margin: 0 0 24px; display:flex; flex-wrap:wrap; gap: 8px 24px; font-size:14px }
+.study-index a { text-decoration:none; display:inline-flex; gap:8px; align-items:center; font-weight:550 }
+.study-index a:hover { text-decoration:underline }
+.study-index span { font:12px var(--mono); color:var(--muted) }
+.field-links { margin-top:18px; font-size:14px }
+.field-links a { display:inline-block; margin: 0 16px 6px 0 }
+#systems,#records,#identification,#system-tools { scroll-margin-top: 18px }
+#systems table { table-layout:fixed; width:100% }
+#systems th,#systems td { vertical-align:middle }
+#systems th:first-child { width:38% }
+#systems th:nth-child(2) { width:28% }
+#systems #comparison th:last-child { width:auto }
+#systems th:nth-child(3),#systems th:nth-child(4) { width:17%; text-align:right }
+#systems td:nth-child(n+3) { text-align:right }
+#systems small,#records small { display:block; color:var(--muted); font:12px/1.55 var(--sans); overflow-wrap:anywhere }
+#systems .indicator { display:block; background:var(--soft); border-radius:2px; margin-top:5px; overflow:hidden }
+#systems .indicator i { background:var(--bright); display:block; height:5px }
+#systems .indicator.incomplete i { background:#a14b28 }
+#systems .queries { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+.queries label { display:block; font-size:13px; font-weight:550 }
+.queries select { display:block; width:100%; margin-top:6px; padding:8px }
+#records .metric { font:550 clamp(36px,4.7vw,56px)/1.12 var(--sans); letter-spacing:-.055em; font-variant-numeric:tabular-nums; color:var(--accent) }
+#records .metric-line { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline }
+#records .rule { display:grid; grid-template-columns:7.5em 1fr 6.5em; gap:10px; align-items:center; font-size:13px; padding-block:4px }
+#records .rule span:last-child { text-align:right; font:13px var(--mono) }
+#records .track { height:9px; border-radius:1px; overflow:hidden; background:var(--bg) }
+#records .track i { display:block; height:100%; background:#a6c8ba }
+#records .rule.current { color:var(--accent); font-weight:650 }
+#records .current .track i { background:var(--bright) }
+.stats-select { display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; font-size:14px; font-weight:550 }
+#system-contrast,#record-caption { font-variant-numeric:tabular-nums }
+#comparison td:last-child { overflow-wrap:anywhere }
+@media(max-width:580px) {
+  .study-index { display:grid; grid-template-columns:1fr 1fr; gap:8px; font-size:13px; margin:14px 0 }
+  #systems th:first-child { width:39% }
+  #systems th:nth-child(2) { width:25% }
+  #systems th:nth-child(3) { width:15% }
+  #systems th:nth-child(4) { width:21% }
+  #systems td,#systems th { font-size:12px; padding:10px 2px }
+  #systems small,#records small { font-size:11px }
+  #systems .queries { grid-template-columns:1fr }
+  #records .rule { grid-template-columns:6.3em 1fr 5em; font-size:12px; gap:7px }
+  #records .rule span:last-child { font-size:12px }
+}
+.budget-line { display:grid; align-items:center; grid-template-columns:48px 1fr 38px; gap:12px; font-size:13px; line-height:2.15 }
+.budget-line div { background:var(--soft) }
+.budget-line i { display:block; background:var(--bright); height:8px }
 </style>
 <script defer src="data.js"></script>
+<script defer src="research.js"></script>
 <script defer src="checkout.js"></script>
 </head>
 <body>
@@ -36,11 +85,17 @@
 <header>
   <div><div class="small">01 / 02　·　Model-based testing</div>
   <h1>Campus Checkout<span>.</span></h1>
-  <p>订单状态和付款状态都相同。再发一条回调，为什么结果会不同？</p></div>
-  <a href="#method">方法与复现 ↓</a>
+  <p>同样显示“已退款”，再发一条回调，为什么结果会不同？</p></div>
+  <a href="#method">文献与复现 ↓</a>
 </header>
+<div class="study-index" role="navigation" aria-label="研究章节">
+  <a href="#simulator"><span>01</span>回调模拟 ↓</a>
+  <a href="#systems"><span>02</span>四库六配置实测 ↓</a>
+  <a href="#records"><span>03</span>采购与零售记录 ↓</a>
+  <a href="#identification"><span>04</span>最小预算证明 ↓</a>
+</div>
 <noscript>请启用 JavaScript 操作实验，或通过 GitHub 阅读证明、测试和数据。</noscript>
-<figure>
+<figure id="simulator">
   <div class="stage">
     <div class="plot">
       <div class="small">FIG. 01　/　同状态历史对</div>
@@ -53,24 +108,118 @@
       <div><h2>选一组回调</h2><p class="muted">每一行是一个事件 ID。分别向两段历史的独立副本发送选中的回调，比较处理结果。</p></div>
       <div id="probes" class="probes" role="group" aria-label="回调矩阵"></div>
       <div class="row spread"><div class="row"><button id="six">最佳六项</button><button id="optimal">最小完整集</button></div><button class="mute-btn" id="clear">清空</button></div>
-      <div class="hint"><strong id="proposal"></strong><p id="advice"></p></div>
+      <div class="hint"><strong id="proposal"></strong><p id="advice"></p>
+        <a id="compare-selected" href="#system-tools">在四个库中比较当前组合 ↓</a>
+      </div>
     </div>
   </div>
   <figcaption>1250 与 1251 表示付款金额，单位为分。每次只比较提交、非法转换、重放、冲突四种结果。页面查询 Python 生成的完整转移表，所有操作均为本地模拟。</figcaption>
 </figure>
-<section class="section" aria-labelledby="probe-title">
-  <div><div class="small">01.1　/　Identifiability</div><h2 id="probe-title">为什么至少要七项？</h2>
+<section class="section" id="systems" aria-labelledby="systems-title">
+  <div>
+    <div class="small">01.1　/　Cross-system replication</div>
+    <h2 id="systems-title">换个库，七项还够吗？</h2>
+    <p>把同样的 46 段合法历史和 18 个回调交给四个开源项目。每种配置用独立存储做 828 次试验，共记录 <strong>4,968 次最终响应</strong>。</p>
+    <p>在 Powertools 中，从按 ID 识别并校验内容切换到按整个请求识别，最少回调数从 7 变为 11。若只认 ID、不检查内容，即使用完 18 个回调，根据处理来源和结果码也只能区分 111 对。</p>
+    <p>每种配置都在 93 次原样重发时命中缓存。其中 48 次发生在后续事件提交之后，六种配置都给出原回执。Campus 则返回当前快照。这两种约定都可以避免重复执行。</p>
+    <p>实测使用各库的正式发布包。请求、内存存储与业务应答均在本地控制，未连接支付或云服务。差异反映接口约定，无法据此给软件质量排名。</p>
+    <div class="field-links"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/external">版本、方法与证明 ↗</a><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/blob/main/external/observations.csv">逐项记录 ↗</a></div>
+  </div>
+  <div class="card">
+    <h3 id="system-tools" tabindex="-1">选定回调能区分多少对历史？</h3>
+    <div class="queries">
+      <label>可观察的信息<select id="system-view">
+        <option value="class">处理来源与结果码</option>
+        <option value="status">仅结果码</option>
+        <option value="receipt">结果码与回执版本</option>
+        <option value="executed">是否执行处理函数</option>
+      </select></label>
+      <label>使用的回调<select id="system-set">
+        <option value="seven">原模型的七项最优解</option>
+        <option value="eleven">整个请求的十一项解</option>
+        <option value="two">仅用两个付款回调</option>
+        <option value="custom">采用上方手选组合</option>
+        <option value="all">全部十八项</option>
+      </select></label>
+    </div>
+    <table aria-label="六种配置的实际区分对数、上限和全区分最小预算">
+      <thead><tr><th>项目与配置</th><th>所选组合</th><th>上限</th><th>最少项数</th></tr></thead>
+      <tbody id="system-results"></tbody>
+    </table>
+    <div class="highlight" id="system-contrast" aria-live="polite"></div>
+    <p>分母均为 216 对。“上限”使用全部回调。“最少项数”要求区分全部历史对，无法达到时标为“无解”。处理来源分为执行、缓存和冲突。结果码包括应用返回值、库错误码或异常名。</p>
+    <details>
+      <summary>查看本次选择的回调</summary>
+      <p id="system-probes"></p>
+      <a href="#probes">回到模拟器，手选回调 ↑</a>
+    </details>
+    <details>
+      <summary>比较重试、缓存和过期行为</summary>
+      <div class="stats-select"><label for="control">独立对照</label><select id="control">
+        <option value="premature_reject">拒单过早，付款后重试</option>
+        <option value="returned_503">正常返回 503 后重试</option>
+        <option value="inflight_same">处理期间重发相同请求</option>
+        <option value="inflight_changed">处理期间更改金额</option>
+        <option value="reordered_body">仅交换 JSON 字段顺序</option>
+        <option value="new_store">换成全新内存存储</option>
+        <option value="expired">一秒有效期，等待 2.1 秒</option>
+      </select></div>
+      <table id="comparison"><thead><tr><th>配置</th><th>再次调用时</th></tr></thead><tbody id="control-results"></tbody></table>
+      <p>每个场景都从空存储开始。422 或 503 是处理函数正常返回的应答。抛出异常会改变策略，例如 Powertools 在应用抛出异常后允许重试。这里没有模拟真实云端的并发与持久化。</p>
+    </details>
+  </div>
+</section>
+<section class="section" id="records" aria-labelledby="records-title">
+  <div>
+    <div class="small">01.2　/　Field data</div>
+    <h2 id="records-title">时间戳能代替事件 ID 吗？</h2>
+    <p>在 BPI 2019 的采购记录里，同一采购单行内若只用活动名识别事件，便会把 <strong>290,532 行</strong>与已有记录归到同一组。加上时间戳，多区分了 109,619 行。</p>
+    <p>在 UCI 零售第二张表内，同一发票的多个商品行可能共用开票时间。给商品编号加上时间，仅多区分 <strong>7 行</strong>。两张零售表覆盖的时间有重叠，因此分开分析。</p>
+    <p>记录没有标注网络重试。字段相同的行可能是有效的多次业务活动，也可能来自重复记录。这里无法推断重复扣款或真实重试率。</p>
+    <div class="field-links"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/evidence">读取脚本与统计口径 ↗</a><a href="https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1">BPI 2019 ↗</a><a href="https://doi.org/10.24432/C5CG6D">UCI 零售 ↗</a></div>
+  </div>
+  <div class="card">
+    <h3>如果同键只保留一行</h3>
+    <div class="stats-select"><label for="dataset">数据来源</label><select id="dataset">
+      <option value="bpi2019">BPI 2019 · 采购</option>
+      <option value="retail1">Online Retail II · 表一</option>
+      <option value="retail2">Online Retail II · 表二</option>
+    </select></div>
+    <div class="stats-select"><label for="record-key">分组字段</label><select id="record-key">
+      <option value="label">仅标签</option><option value="label_value">标签 + 数值</option>
+      <option value="label_time" selected>标签 + 时间</option><option value="label_value_time">标签 + 数值 + 时间</option>
+      <option value="id">唯一标识对照</option>
+    </select></div>
+    <div aria-live="polite">
+      <div class="metric-line"><span class="metric" id="excess"></span><span>行会被合并</span></div>
+      <p id="record-caption"></p>
+    </div>
+    <div id="record-bars"></div>
+    <small>条长以当前数据源仅按标签时合并的行数为基准。每组有 m 行时，计入 m − 1 行。</small>
+    <div class="highlight" id="record-note"></div>
+    <p>基于 B. van Dongen 的 BPI Challenge 2019 与 D. Chen 的 Online Retail II 计算，均按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用。页面只载入汇总值。</p>
+  </div>
+</section>
+<section class="section" id="identification" aria-labelledby="probe-title">
+  <div><div class="small">01.3　/　Identifiability</div><h2 id="probe-title">为什么至少要七项？</h2>
   <p>三种事件 ID、两种付款金额产生 46 种提交历史。按订单与付款状态分成六组后，仍有 216 对历史需要鉴别。</p>
   <p>遍历回调子集，最好的六项仍留下两对。七项第一次实现全区分，共有 72 种最优选法。</p></div>
   <div class="card">
     <h3>不同预算下，最多能区分多少对？</h3>
+    <div class="stats-select"><label for="model-view">模拟器的返回信息</label><select id="model-view">
+      <option value="full">全部四种结果</option>
+      <option value="merged_errors">冲突与非法转换合并</option>
+      <option value="replay_only">仅区分是否重放</option>
+      <option value="status_only">仅区分成功与失败</option>
+    </select></div>
     <div id="budget"></div>
-    <p>对任意 <i>n</i> ≥ 3 个 ID、<i>q</i> ≥ 2 种金额，本模型的最小固定回调数为 <b>n(q + 1) − 2</b>。关键在于已用 ID 必然返回重放或冲突，未用 ID 则返回提交或非法转换。</p>
+    <div class="highlight" id="model-contrast" aria-live="polite"></div>
+    <p>对任意 <i>n</i> ≥ 3 个 ID、<i>q</i> ≥ 2 种金额，能观察全部四种结果时，最小固定回调数为 <b>n(q + 1) − 2</b>。关键在于已用 ID 必然返回重放或冲突，未用 ID 则返回提交或非法转换。</p>
     <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/blob/main/OBSERVABILITY.md">阅读构造、下界证明和可执行校验 ↗</a>
   </div>
 </section>
 <section class="section" aria-labelledby="fault-title">
-  <div><div class="small">01.2　/　Fault injection</div><h2 id="fault-title">一次恢复，藏住了退款故障</h2>
+  <div><div class="small">01.4　/　Fault injection</div><h2 id="fault-title">一次恢复，藏住了退款故障</h2>
   <p>模拟器与独立规约在 137,560 条序列上没有观察到差异。为检验测试是否足够敏感，我们另行注入八种故障，每次只改变一种行为。</p>
   <p>切换故障类型，可以看到每个故障的最短反例。选择“恢复后遗失退款”，前三步都吻合，第四步才暴露问题。</p></div>
   <div class="card">
@@ -85,7 +234,7 @@
   </div>
 </section>
 <section class="section" aria-labelledby="sqlite-title">
-  <div><div class="small">01.3　/　SQLite</div><h2 id="sqlite-title">两次成功，能排出先后吗？</h2>
+  <div><div class="small">01.5　/　SQLite</div><h2 id="sqlite-title">两次成功，能排出先后吗？</h2>
   <p>两个写入者竞争同一订单。枚举两种串行顺序，检查双方收到的应答和最终日志能否同时成立。只看最后一行记录会遗漏已经返回给另一方的错误应答。</p>
   <p>拆分读写的对照组有意让双方先读到同一旧版本。这个调度能暴露问题，不能用来估计线上故障率。</p></div>
   <div class="card">
@@ -98,7 +247,9 @@
   </div>
 </section>
 <section class="section" id="method" aria-labelledby="method-title">
-  <div><div class="small">01.4　/　Replication</div><h2 id="method-title">方法与复现</h2>
+  <div><div class="small">01.6　/　Replication</div><h2 id="method-title">相关工作与复现</h2>
+    <p>经典状态辨识研究考察怎样区分不同状态。这里限定每次只发一条回调，且每次先还原历史副本。测得的预算没有计入重建成本。</p>
+    <p><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/blob/main/RELATED_WORK.md">阅读十二篇论文与两份接口文档的对照 ↗</a></p>
     <p>19 种操作包括 18 种回调与一次日志恢复。遍历长度 1 到 4 的全部非空序列，比较应答、当前快照、历史、事件索引与日志。</p>
     <p>结果适用于这个有限模型及指定故障。实验未接入商家、真实支付网关，也未模拟断电或跨机故障。</p></div>
   <div class="card">
@@ -108,7 +259,10 @@ cd campus-checkout-workflow
 python3 -m unittest discover
 python3 observability.py --check
 python3 -m verification --check
-python3 -m durable.experiment --check</pre>
+python3 -m durable.experiment --check
+python3 -m evidence.probes --check</pre>
+    <p>完整复跑外部库需要额外安装锁定的 Python 与 Node.js 依赖。原始公开记录需从数据源下载并校验后单独运行。</p>
+    <div class="row"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/external#reproduce">外部库复现 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/evidence#field-audit-of-candidate-event-keys">公开数据复算 ↗</a></div>
     <div class="row"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/results">原始结果 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/verification">验证规约 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/durable">事务实验 ↗</a></div>
   </div>
 </section>

@@ -23,15 +23,28 @@ jobs:
         run: |
           python -B -m unittest discover -s labs/boundary -v
           python -B labs/boundary/experiment.py --check
+      - name: Verify the historical comparisons and selection sensitivity
+        run: |
+          python -B -m unittest discover -s labs/boundary/field -v
+          python -B -m unittest discover -s labs/boundary/corpus -v
+          python -B labs/boundary/field/analyze.py --check
+          python -B labs/boundary/corpus/java.py --check
+          python -B labs/boundary/corpus/weights.py --check
+          python -B labs/boundary/corpus/transfer.py --check
+          python -B labs/boundary/sync.py --check
       - name: Read the pinned checkout results
         uses: actions/checkout@v7
         with:
           repository: Zou-Zhongyuan/campus-checkout-workflow
-          ref: 693bf885ada1f1df220c7d4f4e79a8c1d5d6d0c9
+          ref: 3a8862bc19ea52f6f904fa62bd3dc3e5d22b5ea6
           path: checkout-data
           persist-credentials: false
-          sparse-checkout: results
+          sparse-checkout: |
+            results
+            evidence
+            external
       - run: python labs/bundle.py --check --checkout checkout-data
+      - run: python labs/checkout/sync.py --check --checkout checkout-data
       - name: Check both interactive studies on desktop and mobile layouts
         run: |
           npm ci --prefix tests --ignore-scripts --no-audit --no-fund

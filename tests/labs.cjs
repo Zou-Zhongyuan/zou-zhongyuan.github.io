@@ -45,18 +45,42 @@ async function exercise(browser,width) {
   await page.locator("details").evaluateAll(nodes => nodes.forEach(d => d.open=true));
   await fits();
 
+  const profile = (id, attr) => page.locator('#system-results tr[data-profile="' + id + '"]').getAttribute("data-" + attr);
+  assert.equal(await profile("aws_key","max"), "111");
+  await page.selectOption("#system-view","receipt");
+  assert.equal(await profile("aws_key","max"), "195");
+  await page.selectOption("#system-view","executed");
+  assert.equal(await profile("node_core","max"), "111");
+  assert.equal(await profile("aws_default","min"), "11");
+  await page.selectOption("#system-set","custom");
+  await click("clear");
+  assert.equal(await page.locator('#system-results tr[data-count="0"]').count(),6);
+  await page.selectOption("#system-set","all");
+  assert.ok(await page.locator("#system-results tr").evaluateAll(rows =>
+    rows.every(r => r.dataset.count === r.dataset.max)));
+  assert.equal(await value("excess"),"180,913");
+  await page.selectOption("#dataset","retail2");
+  await page.selectOption("#record-key","label_value_time");
+  assert.equal(await value("excess"),"5,270");
+  await page.selectOption("#model-view","status_only");
+  assert.match(await value("model-contrast"), /207/);
+  await fits();
+
   await page.locator('nav a[href*="boundary"]').click();
   // The heading is static. Wait for the deferred script to build the matrix.
   await page.locator("#matrix button").first().waitFor();
   assert.equal(await value("score"),"26");
   assert.equal(await page.locator("#matrix button").count(),29);
   assert.match(await value("tail"),/244 种/);
+  assert.equal(await value("field-score"),"0");
+  assert.equal(await page.locator("#field-rows tr").count(),9);
   await click("witness");
   assert.equal(await value("score"),"28");
   await page.locator('[data-suite="best"]').click();
   assert.equal(await value("score"),"28");
   await page.locator('[data-suite="minimum"]').click();
   assert.equal(await value("score"),"29");
+  assert.equal(await value("field-score"),"6");
   assert.match(await value("tail"),/4,082,925/);
   await page.locator('[data-mode="allowed"]').click();
   assert.equal(await value("score"),"12");
@@ -77,6 +101,13 @@ async function exercise(browser,width) {
   await page.locator("#matrix button").filter({hasText:/^R10$/}).click();
   assert.match(await value("inspect"),/R10/);
   await page.locator("details").evaluateAll(nodes => nodes.forEach(d => d.open=true));
+  await fits();
+  await click("transfer-example");
+  assert.equal(await value("field-score"),"8");
+  await page.selectOption("#field-oracle","exception_bit");
+  assert.equal(await value("field-score"),"2");
+  await page.selectOption("#field-oracle","guard_alone");
+  assert.equal(await value("field-score"),"9");
   await fits();
   await go("projects.html");
   await page.fill("#project-search","49 50 51");

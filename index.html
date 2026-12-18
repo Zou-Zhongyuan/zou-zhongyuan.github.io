@@ -1727,7 +1727,7 @@
             <details class="apple-details">
               <summary>方法、数据与源码</summary>
               <div class="details-content-inner">
-                <ul><li>穷举 18 个回调的子集。最好的六项仍有两对历史无法区分，七项首次实现全区分。</li><li>对照独立规约，检查四步以内的全部序列。另用 SQLite 双写竞争和进程强制退出，检验回调重送。</li><li>付款与退款均为本地模拟。</li></ul>
+                <ul><li>穷举 18 个回调的子集。最好的六项仍有两对历史无法区分，七项首次实现全区分。</li><li>对照四个开源库的六种配置，检查 4,968 次回调结果，再用公开采购和零售记录检验候选事件键。</li><li>付款与退款均为本地模拟。</li></ul>
                 <p class="proj-cta"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">Python 源码与证明 ↗</a></p>
               </div>
             </details>
@@ -1749,7 +1749,7 @@
             <details class="apple-details">
               <summary>方法、数据与源码</summary>
               <div class="details-content-inner">
-                <ul><li>将 31 个一阶变异按完整返回值合并为 29 类。比较全部 166,650 种三点组合与两种断言范围。</li><li>给出所列变异规则下的最小测试集证明，并构造一个让 49 再次不可省略的例子。</li></ul>
+                <ul><li>将 31 个一阶变异按完整返回值合并为 29 类。比较全部 166,650 种三点组合与两种断言范围。</li><li>重放 11 个 Python 项目的历史函数，另在 168 个 Java 项目上对比修改前后的关系运算符。</li></ul>
                 <p class="proj-cta"><a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">Python 源码与证明 ↗</a></p>
               </div>
             </details>
@@ -2132,6 +2132,7 @@
           </div>
           <p>在三个事件 ID、两档付款金额的模型中，46 种提交历史对应这六种状态组合。要用一组固定的回调区分全部同状态历史，至少需要七项。每次测试都从独立副本开始，只看处理结果。</p>
           <p>调用方可以在付款补到后重试先前错序的拒单。保存日志再恢复也要保留这种行为。比较 137,560 条四步以内的序列后，模拟器与独立规约在检查项上全部一致。另行注入“恢复后遗失退款”故障时，只有 12 条序列暴露差异。</p>
+          <p>同一批历史交给四个开源幂等库，结果取决于如何识别请求。用键并核验内容时，七个回调就够。按整条事件识别时，需要十一个。只用键时，即使测完所有回调，单看处理类别和结果码仍有 105 对无法区分。<a href="labs/checkout/index.html#systems">切换六种配置 →</a></p>
           <p><a href="labs/checkout/index.html">亲手区分两段历史 →</a>　<a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">源码、证明与 SQLite 实验 ↗</a></p>
         </article>
 
@@ -2156,6 +2157,7 @@ assert export_status(51) == (False, 0, False)</code></pre>
           </figure>
           <p>实验把 31 个代码修改按 0 至 100 上的完整输出合并成 29 类。检查全部三个返回值时，49、50、51 检出 26 类。只检查是否允许导出，原三点只能检出 9 类。</p>
           <p>在这组变异规则下，0、1、50、51 是唯一的最小完整集。换一组错误，结论也会变。例如界面把不足两条的余量显示为零，只有输入 49 时才会发现问题。</p>
+          <p>把这组数带到真实代码会怎样？在输入范围同为 0 至 100 的九对历史函数中，原三点没测出任何差异。根据修改行的位置，在旧版阈值附近选三点，就有八对出现差异。<a href="labs/boundary/index.html#field">逐个看真实案例 →</a></p>
           <p><a href="labs/boundary/index.html">比较 166,650 种三点组合 →</a>　<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">源码与一般情形证明 ↗</a></p>
         </article>
       </div>

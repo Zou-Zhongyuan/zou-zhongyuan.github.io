@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Boundary Atlas · 49、50、51 的盲区</title>
-<meta name="description" content="用可复现的变异测试，比较不同输入与断言方式，在 166,650 种三点组合中找出边界测试的盲区。">
+<meta name="description" content="在导出模型中比较 166,650 种三点组合，再与 12 对 Python 历史函数和 Java 比较符变更对照。">
 <link rel="stylesheet" href="../lab.css">
 <style>
 #matrix { display:grid; grid-template-columns:repeat(10,minmax(0,1fr)); gap:6px }
@@ -37,8 +37,52 @@
   #examples td { font-size:11px }
   #hist { gap:2px }
 }
+#field,#java { scroll-margin-top:15px }
+.jump { display:flex; flex-wrap:wrap; gap:8px 18px; padding-top:12px; font-size:14px }
+.jump a { font-weight:550 }
+#field-preview { font-variant-numeric:tabular-nums }
+.field-head { display:flex; gap:18px; align-items:center; background:var(--plot); color:#fff; border-radius:9px; padding:18px 20px }
+.field-head b { color:white }
+.field-total { font-size:48px; letter-spacing:-.035em; font-weight:550; line-height:1; white-space:nowrap }
+.field-total small { font-size:24px; color:var(--pale) }
+#field-inputs { font:13px/1.65 var(--mono); color:var(--pale); overflow-wrap:anywhere }
+#field-oracle { max-width:100% }
+#field .transfer-actions { margin:22px 0 12px; gap:8px }
+#field .transfer-actions button { font-variant-numeric:tabular-nums }
+#field [aria-pressed="true"]:hover { color:white }
+#field .field-limits { margin-top:22px }
+.field-table .threshold { margin-left:12px; color:var(--muted); font:12px var(--mono); white-space:nowrap }
+.field-table { table-layout:fixed }
+.field-table td,.field-table th { text-align:right; overflow-wrap:anywhere }
+.field-table td:first-child,.field-table th:first-child { width:43%; text-align:left }
+.field-table td:last-child,.field-table th:last-child { width:23%; padding-right:0 }
+.field-table .yes,.field-table strong { color:var(--accent); font-weight:600 }
+.field-table .no { color:var(--muted) }
+.field-table .na { color:var(--warn) }
+#field-plans tr:first-child { color:var(--accent); font-weight:600 }
+#field details table { margin-bottom:15px }
+#java-bars { display:grid; gap:14px }
+.java-entry { display:grid; grid-template-columns:1fr auto; gap:6px 14px; font-size:14px; align-items:baseline; font-variant-numeric:tabular-nums }
+.java-entry span { color:var(--muted) }
+.java-entry small { font-size:12px; font-weight:500; margin-left:8px; color:var(--accent) }
+.java-entry div { grid-column:1/-1; height:9px; overflow:hidden; background:var(--soft) }
+.java-entry i { display:block; height:100%; background:#8496d7 }
+.java-entry.preferred i { background:var(--accent) }
+@media(max-width:580px) {
+  .field-table .threshold { display:block; margin:5px 0 0 }
+  #field .transfer-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:5px }
+  #field .transfer-actions button { padding:9px 2px; font-size:13px }
+  .field-head { padding:14px; gap:12px }
+  .field-total { font-size:37px }
+  .field-total small { font-size:19px }
+  .field-head b { font-size:14px }
+  #field-inputs { font-size:11px }
+  .java-entry { font-size:13px; gap:6px }
+  .java-entry small { display:block; margin-left:0 }
+}
 </style>
 <script defer src="data.js"></script>
+<script defer src="field-data.js"></script>
 <script defer src="boundary.js"></script>
 </head>
 <body class="boundary">
@@ -52,7 +96,7 @@
   <div><div class="small">02 / 02　·　Mutation testing</div>
   <h1>Boundary Atlas<span>.</span></h1>
   <p>一次最多导出 50 条记录。只测 49、50、51，会漏掉哪些错误？</p></div>
-  <a href="#method">方法与复现 ↓</a>
+  <div class="jump"><a href="#field">历史函数 ↓</a><a href="#java">Java 对照 ↓</a><a href="#method">方法与复现 ↓</a></div>
 </header>
 <noscript>请启用 JavaScript 操作实验，或通过 GitHub 阅读证明、测试和数据。</noscript>
 <figure>
@@ -74,7 +118,7 @@
       <div class="hint"><strong id="comparison"></strong><p id="finding"></p></div>
     </div>
   </div>
-  <figcaption>L 表示下界，U 表示上界，F 表示满额标志，R 表示剩余额度。31 个单点代码修改按完整输出合并为 29 类。切换断言时，分母始终保持不变。</figcaption>
+  <figcaption>L 表示下界，U 表示上界，F 表示满额标志，R 表示剩余额度。31 个单点代码修改按完整输出合并为 29 类。切换断言时，分母始终保持不变。 <a href="#field" id="field-preview"></a></figcaption>
 </figure>
 <section class="section" aria-labelledby="hist-title">
   <div><div class="small">02.1　/　Equal budget</div><h2 id="hist-title">同样测三次，差距有多大？</h2>
@@ -99,8 +143,77 @@
     <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary#why-four-inputs-are-necessary-and-sufficient">查看任意上限 L ≥ 2 的证明 ↗</a>
   </div>
 </section>
+<section id="field" class="section" aria-labelledby="field-title">
+  <div>
+    <div class="small">02.3　/　Python · Historical replay</div>
+    <h2 id="field-title">换个项目，三点还管用吗？</h2>
+    <p>从 PySStuBs 的 73,013 条历史变更中筛选长度判断发生变化的函数。实验用固定替身模拟外部依赖，运行改动前后的函数体，比较返回值、异常类型或记录到的操作。</p>
+    <p id="field-extent"></p>
+    <p>其中来自 8 个项目的 <strong>9 对函数</strong>都能测试长度 0 至 100。原三点没能区分其中任何一对。把 49 换成 1，能区分 6 对。再试试从这些结果中挑出的 1、2、91，观察 Sphinx 和 mypy 两行。</p>
+    <div class="row transfer-actions">
+      <button id="transfer-reset">49、50、51</button>
+      <button id="transfer-best">1、50、51</button>
+      <button id="transfer-example">1、2、91</button>
+    </div>
+    <p class="muted">按钮同步更改上方导出实验的输入。页面根据已记录的历史运行结果更新，比较方式可单独切换。</p>
+    <p><a href="#suite">自选输入 ↑</a>　<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary/field">源码清单与复现方法 ↗</a></p>
+    <details class="field-limits">
+      <summary>哪些项目没观察到行为差异？</summary>
+      <p>另三对的长度范围不同。Salt 取 1 至 2，angr 取 0 至 2，Twisted 取 1 至 100。它们单独报告，不参与九对函数的同预算比较。</p>
+      <p>Read the Docs 遇到单个文件时提前返回。Twisted 的旧版在当前文件偏移下没有执行到这行判断。两者的比较表达式都有变化，运行函数时却没观察到差异。</p>
+      <p>上游变更包含规则调整，输入也可能无法从应用入口传入。结果只描述这些测试环境中的行为，不能直接用来估计真实应用的缺陷检出率。</p>
+    </details>
+  </div>
+  <div class="card">
+    <div class="row spread">
+      <label for="field-oracle"><b>比较方式</b></label>
+      <select id="field-oracle">
+        <option value="observed">比较函数行为</option>
+        <option value="exception_bit">只看是否抛异常</option>
+        <option value="guard_alone">只算条件真假</option>
+      </select>
+    </div>
+    <div class="field-head" aria-live="polite">
+      <div class="field-total"><span id="field-score"></span><small> / 9</small></div>
+      <div><b id="field-label"></b><div id="field-inputs"></div></div>
+    </div>
+    <p id="field-caption"></p>
+    <table class="field-table" aria-label="九对历史函数与逐项结果">
+      <thead><tr><th>项目与阈值变化</th><th>有差异的长度</th><th>当前输入</th></tr></thead>
+      <tbody id="field-rows"></tbody>
+    </table>
+    <div class="highlight" id="field-baseline"></div>
+    <details>
+      <summary>和逐个项目选点的方法比较</summary>
+      <table class="field-table" aria-label="逐项目阈值策略的测试预算与检出数">
+        <thead><tr><th>选点方法</th><th>输入总数</th><th>区分对数</th></tr></thead>
+        <tbody id="field-plans"></tbody>
+      </table>
+      <p>每次输入都在两个版本上运行。邻点法取阈值与两侧相邻整数，越界时取最近的合法值并去重。平移法则向区间内移动，保证每对有三个不同输入。</p>
+      <p>两种方法都知道哪行代码有变化。改后阈值还利用了修改后的信息，只作事后参照。样本特意筛选长度判断的变化，因此有利于阈值附近的测试。</p>
+    </details>
+  </div>
+</section>
+<section id="java" class="section" aria-labelledby="java-title">
+  <div>
+    <div class="small">02.4　/　Java · Relation model</div>
+    <h2 id="java-title">漏掉相等点，代价有多大？</h2>
+    <p>例如把 <code>x &lt; 50</code> 改成 <code>x ≤ 50</code>，只测 49 和 51 时，两次比较都给出一样的答案。加入 50，差异才出现。</p>
+    <p id="java-scope"></p>
+    <p>每个比较符只按小于、等于、大于三种有序关系计算。没有编译或运行 Java 项目，也无法据此判断分支能否到达或输出是否改变。</p>
+    <p><a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary/corpus">Java 语料与分析代码 ↗</a>　<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/boundary/RELATED_WORK.md">相关工作 ↗</a></p>
+  </div>
+  <div class="card">
+    <h3>每次只测两种关系</h3>
+    <div class="muted" id="java-caption"></div>
+    <div id="java-bars" aria-describedby="java-caption"></div>
+    <div class="highlight" id="java-delta"></div>
+    <p id="java-alternative"></p>
+    <p class="muted" id="java-interval"></p>
+  </div>
+</section>
 <section class="section" id="method" aria-labelledby="method-title">
-  <div><div class="small">02.3　/　Replication</div><h2 id="method-title">方法与复现</h2>
+  <div><div class="small">02.5　/　Replication</div><h2 id="method-title">方法与复现</h2>
     <p>输入是非负整数。1 至 50 可以导出，返回能否导出、剩余额度和是否刚好满额。拒绝时余量归零。非法类型和负数另做单元测试。</p>
     <p>实验在 14 种上限与取值范围下重复。检出率描述给定代码修改下的表现，不能预测真实缺陷出现的概率。</p></div>
   <div class="card">
@@ -108,7 +221,12 @@
     <pre>git clone https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io.git
 cd zou-zhongyuan.github.io/labs/boundary
 python3 experiment.py --check
-python3 -m unittest discover -v</pre>
+python3 -m unittest discover -v
+python3 field/analyze.py --check
+python3 -m unittest discover -s field -v
+python3 corpus/java.py --check
+python3 sync.py --check</pre>
+    <p>上面的命令用仓库内数据复算。若要执行历史函数，首次运行 <code>python3 field/replay.py ../../../boundary-cache --download</code>，需要联网并安装 curl。随后可去掉 <code>--download</code> 离线重跑。</p>
     <div class="row"><a href="./results.json" download>下载实验数据 ↓</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">代码、方法与文献 ↗</a></div>
     <details><summary>查看全部 14 组敏感性实验</summary>
       <p>完整断言下，比较上界三点与等预算随机取样。每组均重新合并等价行为。</p>

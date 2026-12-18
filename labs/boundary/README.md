@@ -6,6 +6,14 @@ For a batch export limit of 50, the three upper probes detect **26 of 29 distinc
 
 [![Detected classes for three sets of inputs, with full and permission-only assertions](scores.svg)](https://zou-zhongyuan.github.io/labs/boundary/)
 
+## Does the optimum transfer?
+
+[Historical executions](field/) · [Cross-project selection](corpus/TRANSFER.md) · [Java operator study](corpus/) · [Related work](RELATED_WORK.md)
+
+We replayed **12 pairs of historical functions from 11 Python projects**, with 1,014 matched inputs and deterministic substitutes for dependencies. Ten pairs produced a visible difference. The two negative results remain in the study. Among the nine pairs sharing the full 0…100 domain, fixed 49, 50, 51 distinguished zero. The model optimum distinguished six. A window around the known edited comparison in the parent revision distinguished eight at the same input budget, with additional location information. When a triple was selected on other projects, the first training optimum distinguished six, below seven for the simple 0, 1, 2 baseline.
+
+A second, independent analysis compares operator truth tables for mined Java changes. A two-position rule selected on 30 development projects separated 1,001 of 1,104 changes across 168 other project labels. The alternative equality pair separated 1,013, reversing the development ranking. This measures predicate sensitivity without executing Java programs. Each linked directory documents the data, checksums, assumptions, analysis and replication commands.
+
 ## Reproduce
 
 From the repository root, with Python 3.10+ and its standard library, run

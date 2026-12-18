@@ -1,0 +1,2375 @@
+{
+  "all": {
+    "distinguishable": {
+      "exception_bit": 3,
+      "guard_alone": 12,
+      "observed": 10
+    },
+    "paired_inputs": 1014,
+    "pairs": 12,
+    "projects": 11,
+    "strategies": {
+      "best": {
+        "budget": 32,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 10,
+          "observed": 8
+        },
+        "leave_one_project_out_range": [
+          0.6,
+          0.7
+        ],
+        "macro_observed_rate": 0.63636364,
+        "projects_with_hit": 7,
+        "random_expected_observed": 1.57543954
+      },
+      "both": {
+        "budget": 64,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 11,
+          "observed": 9
+        },
+        "leave_one_project_out_range": [
+          0.7,
+          0.8
+        ],
+        "macro_observed_rate": 0.72727273,
+        "projects_with_hit": 8,
+        "random_expected_observed": 2.79722143
+      },
+      "four": {
+        "budget": 42,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 10,
+          "observed": 8
+        },
+        "leave_one_project_out_range": [
+          0.6,
+          0.7
+        ],
+        "macro_observed_rate": 0.63636364,
+        "projects_with_hit": 7,
+        "random_expected_observed": 2.04043682
+      },
+      "post": {
+        "budget": 12,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 8,
+          "observed": 6
+        },
+        "leave_one_project_out_range": [
+          0.4,
+          0.5
+        ],
+        "macro_observed_rate": 0.45454545,
+        "projects_with_hit": 5,
+        "random_expected_observed": 1.30528053
+      },
+      "post_neighbors": {
+        "budget": 29,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 12,
+          "observed": 10
+        },
+        "leave_one_project_out_range": [
+          0.8,
+          0.9
+        ],
+        "macro_observed_rate": 0.81818182,
+        "projects_with_hit": 9,
+        "random_expected_observed": 2.36916892
+      },
+      "post_window": {
+        "budget": 35,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 12,
+          "observed": 10
+        },
+        "leave_one_project_out_range": [
+          0.8,
+          0.9
+        ],
+        "macro_observed_rate": 0.81818182,
+        "projects_with_hit": 9,
+        "random_expected_observed": 2.40877288
+      },
+      "pre": {
+        "budget": 12,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 9,
+          "observed": 8
+        },
+        "leave_one_project_out_range": [
+          0.6,
+          0.7
+        ],
+        "macro_observed_rate": 0.63636364,
+        "projects_with_hit": 7,
+        "random_expected_observed": 1.30528053
+      },
+      "pre_neighbors": {
+        "budget": 30,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 12,
+          "observed": 10
+        },
+        "leave_one_project_out_range": [
+          0.8,
+          0.9
+        ],
+        "macro_observed_rate": 0.81818182,
+        "projects_with_hit": 9,
+        "random_expected_observed": 1.88936694
+      },
+      "pre_window": {
+        "budget": 35,
+        "hits": {
+          "exception_bit": 3,
+          "guard_alone": 12,
+          "observed": 10
+        },
+        "leave_one_project_out_range": [
+          0.8,
+          0.9
+        ],
+        "macro_observed_rate": 0.81818182,
+        "projects_with_hit": 9,
+        "random_expected_observed": 2.40877288
+      },
+      "upper": {
+        "budget": 30,
+        "hits": {
+          "exception_bit": 0,
+          "guard_alone": 0,
+          "observed": 0
+        },
+        "leave_one_project_out_range": [
+          0,
+          0
+        ],
+        "macro_observed_rate": 0,
+        "projects_with_hit": 0,
+        "random_expected_observed": 0.40877288
+      }
+    }
+  },
+  "cases": [
+    {
+      "commit_url": "https://github.com/saltstack/salt/commit/faf171f7674aea8559f8d73a7c376a2481920255",
+      "differences": {
+        "exception_bit": [
+          1
+        ],
+        "guard_alone": [
+          1
+        ],
+        "observed": [
+          1
+        ]
+      },
+      "domain": [
+        1,
+        2
+      ],
+      "function": "build_network_settings",
+      "project": "saltstack/salt",
+      "record": 9555,
+      "strategies": {
+        "best": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.5
+        },
+        "both": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "four": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.5
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.5
+        },
+        "post_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "post_window": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.5
+        },
+        "pre_neighbors": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.5
+        },
+        "pre_window": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "upper": {
+          "budget": 0,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [],
+          "random_observed": 0.0
+        }
+      },
+      "thresholds": [
+        0,
+        1
+      ],
+      "visits": [
+        2,
+        2
+      ]
+    },
+    {
+      "commit_url": "https://github.com/evhub/coconut/commit/e7754d5d3cecc7b718c5e7aea7e6af7d77e68226",
+      "differences": {
+        "exception_bit": [
+          1,
+          2
+        ],
+        "guard_alone": [
+          1,
+          2
+        ],
+        "observed": [
+          1,
+          2
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "math_match_funcdef_handle",
+      "project": "evhub/coconut",
+      "record": 9652,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.11584158415841585
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.07801980198019802
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "post_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            2
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "pre_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.05881188118811881
+        }
+      },
+      "thresholds": [
+        2,
+        1
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/sphinx-doc/sphinx/commit/a1a80ab509fbf01aa459e0ec5a5c9b66f011ee47",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "observed": [
+          91,
+          92,
+          93,
+          94,
+          95
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "check_style_and_encoding",
+      "project": "sphinx-doc/sphinx",
+      "record": 24133,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.14263426342634264
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.26850855925062317
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.18637741325152923
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            95
+          ],
+          "random_observed": 0.04950495049504951
+        },
+        "post_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            94,
+            95,
+            96
+          ],
+          "random_observed": 0.14263426342634264
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            94,
+            95,
+            96
+          ],
+          "random_observed": 0.14263426342634264
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            90
+          ],
+          "random_observed": 0.04950495049504951
+        },
+        "pre_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            89,
+            90,
+            91
+          ],
+          "random_observed": 0.14263426342634264
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            89,
+            90,
+            91
+          ],
+          "random_observed": 0.14263426342634264
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.14263426342634264
+        }
+      },
+      "thresholds": [
+        90,
+        95
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/python/mypy/commit/ea3f83fa866d59d76400df502bdfbff8182cfdbc",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          2
+        ],
+        "observed": [
+          2
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "verify_var",
+      "project": "python/mypy",
+      "record": 30754,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0594059405940594
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.039603960396039604
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            2
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "post_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "pre_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        }
+      },
+      "thresholds": [
+        1,
+        2
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/encode/django-rest-framework/commit/0078f661048fba5f71a44ee2d10334197f1181b7",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          1
+        ],
+        "observed": [
+          1
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "get_value",
+      "project": "encode/django-rest-framework",
+      "record": 38782,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0594059405940594
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.039603960396039604
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "post_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "pre_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        }
+      },
+      "thresholds": [
+        1,
+        0
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/buildbot/buildbot/commit/f1f61e3021f4bbb789433dd3173c04ba12c80897",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          1
+        ],
+        "observed": [
+          1
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "asDict_async",
+      "project": "buildbot/buildbot",
+      "record": 39931,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0594059405940594
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.039603960396039604
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "post_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "pre_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        }
+      },
+      "thresholds": [
+        1,
+        0
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/evhub/coconut/commit/f8885421d3473a134f9b6d6acfe764c58a7bded3",
+      "differences": {
+        "exception_bit": [
+          1
+        ],
+        "guard_alone": [
+          0,
+          1
+        ],
+        "observed": [
+          0,
+          1
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "add_paren_proc",
+      "project": "evhub/coconut",
+      "record": 41949,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.11584158415841585
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.07801980198019802
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "post_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "pre_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 0.039405940594059406
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": true,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.05881188118811881
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.05881188118811881
+        }
+      },
+      "thresholds": [
+        0,
+        1
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/PokemonGoF/PokemonGo-Bot/commit/434cb3a38da9675d304f5b916b1a235be6cb7ed4",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          1
+        ],
+        "observed": [
+          1
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "work",
+      "project": "PokemonGoF/PokemonGo-Bot",
+      "record": 45135,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0594059405940594
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.039603960396039604
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "post_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "pre_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        }
+      },
+      "thresholds": [
+        1,
+        0
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/zulip/zulip/commit/1a70fac883c2c8cb683a74a0aba0497faaad5add",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          1
+        ],
+        "observed": [
+          1
+        ]
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "check_attachment_reference_change",
+      "project": "zulip/zulip",
+      "record": 49187,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0594059405940594
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.039603960396039604
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "post_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 0.019801980198019802
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.009900990099009901
+        },
+        "pre_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0297029702970297
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0297029702970297
+        }
+      },
+      "thresholds": [
+        1,
+        0
+      ],
+      "visits": [
+        101,
+        101
+      ]
+    },
+    {
+      "commit_url": "https://github.com/angr/angr/commit/f18f5a4c2722bab58212ae8408a5acbc36385695",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          0,
+          1
+        ],
+        "observed": [
+          0,
+          1
+        ]
+      },
+      "domain": [
+        0,
+        2
+      ],
+      "function": "_concretize",
+      "project": "angr/angr",
+      "record": 62096,
+      "strategies": {
+        "best": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.6666666666666666
+        },
+        "both": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "four": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 1.0
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.6666666666666666
+        },
+        "post_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0
+          ],
+          "random_observed": 0.6666666666666666
+        },
+        "pre_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 1.0
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": true
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 1.0
+        },
+        "upper": {
+          "budget": 0,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [],
+          "random_observed": 0.0
+        }
+      },
+      "thresholds": [
+        0,
+        1
+      ],
+      "visits": [
+        3,
+        3
+      ]
+    },
+    {
+      "commit_url": "https://github.com/twisted/twisted/commit/3788c6d841b39e3ec5b7e2063c7eacc834b7fe67",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          1
+        ],
+        "observed": []
+      },
+      "domain": [
+        1,
+        100
+      ],
+      "function": "generateBounce",
+      "project": "twisted/twisted",
+      "record": 62166,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        },
+        "both": {
+          "budget": 5,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        },
+        "four": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.0
+        },
+        "post_neighbors": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.0
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "random_observed": 0.0
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.0
+        },
+        "pre_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            2
+          ],
+          "random_observed": 0.0
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            2,
+            3
+          ],
+          "random_observed": 0.0
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        }
+      },
+      "thresholds": [
+        1,
+        0
+      ],
+      "visits": [
+        0,
+        100
+      ]
+    },
+    {
+      "commit_url": "https://github.com/readthedocs/readthedocs.org/commit/534ef08aee4b1cc0a65f6d70501507f05ef7564a",
+      "differences": {
+        "exception_bit": [],
+        "guard_alone": [
+          1
+        ],
+        "observed": []
+      },
+      "domain": [
+        0,
+        100
+      ],
+      "function": "conf_file",
+      "project": "readthedocs/readthedocs.org",
+      "record": 64687,
+      "strategies": {
+        "best": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        },
+        "both": {
+          "budget": 6,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            2,
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        },
+        "four": {
+          "budget": 4,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        },
+        "post": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            1
+          ],
+          "random_observed": 0.0
+        },
+        "post_neighbors": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0
+        },
+        "post_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0
+        },
+        "pre": {
+          "budget": 1,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            0
+          ],
+          "random_observed": 0.0
+        },
+        "pre_neighbors": {
+          "budget": 2,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1
+          ],
+          "random_observed": 0.0
+        },
+        "pre_window": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": true,
+            "observed": false
+          },
+          "inputs": [
+            0,
+            1,
+            2
+          ],
+          "random_observed": 0.0
+        },
+        "upper": {
+          "budget": 3,
+          "hits": {
+            "exception_bit": false,
+            "guard_alone": false,
+            "observed": false
+          },
+          "inputs": [
+            49,
+            50,
+            51
+          ],
+          "random_observed": 0.0
+        }
+      },
+      "thresholds": [
+        0,
+        1
+      ],
+      "visits": [
+        100,
+        100
+      ]
+    }
+  ],
+  "common": {
+    "distinguishable": {
+      "exception_bit": 2,
+      "guard_alone": 9,
+      "observed": 8
+    },
+    "paired_inputs": 909,
+    "pairs": 9,
+    "projects": 8,
+    "strategies": {
+      "best": {
+        "budget": 27,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 7,
+          "observed": 6
+        },
+        "leave_one_project_out_range": [
+          0.57142857,
+          0.71428571
+        ],
+        "macro_observed_rate": 0.625,
+        "projects_with_hit": 5,
+        "random_expected_observed": 0.40877288
+      },
+      "both": {
+        "budget": 54,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 8,
+          "observed": 7
+        },
+        "leave_one_project_out_range": [
+          0.71428571,
+          0.85714286
+        ],
+        "macro_observed_rate": 0.75,
+        "projects_with_hit": 6,
+        "random_expected_observed": 0.79722143
+      },
+      "four": {
+        "budget": 36,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 7,
+          "observed": 6
+        },
+        "leave_one_project_out_range": [
+          0.57142857,
+          0.71428571
+        ],
+        "macro_observed_rate": 0.625,
+        "projects_with_hit": 5,
+        "random_expected_observed": 0.54043682
+      },
+      "post": {
+        "budget": 9,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 5,
+          "observed": 4
+        },
+        "leave_one_project_out_range": [
+          0.28571429,
+          0.42857143
+        ],
+        "macro_observed_rate": 0.375,
+        "projects_with_hit": 3,
+        "random_expected_observed": 0.13861386
+      },
+      "post_neighbors": {
+        "budget": 23,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 9,
+          "observed": 8
+        },
+        "leave_one_project_out_range": [
+          0.85714286,
+          1
+        ],
+        "macro_observed_rate": 0.875,
+        "projects_with_hit": 7,
+        "random_expected_observed": 0.36916892
+      },
+      "post_window": {
+        "budget": 27,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 9,
+          "observed": 8
+        },
+        "leave_one_project_out_range": [
+          0.85714286,
+          1
+        ],
+        "macro_observed_rate": 0.875,
+        "projects_with_hit": 7,
+        "random_expected_observed": 0.40877288
+      },
+      "pre": {
+        "budget": 9,
+        "hits": {
+          "exception_bit": 1,
+          "guard_alone": 6,
+          "observed": 6
+        },
+        "leave_one_project_out_range": [
+          0.57142857,
+          0.71428571
+        ],
+        "macro_observed_rate": 0.625,
+        "projects_with_hit": 5,
+        "random_expected_observed": 0.13861386
+      },
+      "pre_neighbors": {
+        "budget": 25,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 9,
+          "observed": 8
+        },
+        "leave_one_project_out_range": [
+          0.85714286,
+          1
+        ],
+        "macro_observed_rate": 0.875,
+        "projects_with_hit": 7,
+        "random_expected_observed": 0.38936694
+      },
+      "pre_window": {
+        "budget": 27,
+        "hits": {
+          "exception_bit": 2,
+          "guard_alone": 9,
+          "observed": 8
+        },
+        "leave_one_project_out_range": [
+          0.85714286,
+          1
+        ],
+        "macro_observed_rate": 0.875,
+        "projects_with_hit": 7,
+        "random_expected_observed": 0.40877288
+      },
+      "upper": {
+        "budget": 27,
+        "hits": {
+          "exception_bit": 0,
+          "guard_alone": 0,
+          "observed": 0
+        },
+        "leave_one_project_out_range": [
+          0,
+          0
+        ],
+        "macro_observed_rate": 0,
+        "projects_with_hit": 0,
+        "random_expected_observed": 0.40877288
+      }
+    }
+  },
+  "schema": 1,
+  "shared_triples": {
+    "best": 8,
+    "best_count": 5,
+    "examples": [
+      [
+        1,
+        2,
+        91
+      ],
+      [
+        1,
+        2,
+        92
+      ],
+      [
+        1,
+        2,
+        93
+      ],
+      [
+        1,
+        2,
+        94
+      ],
+      [
+        1,
+        2,
+        95
+      ]
+    ],
+    "histogram": {
+      "0": 129766,
+      "1": 26608,
+      "2": 4753,
+      "3": 568,
+      "4": 5,
+      "6": 4371,
+      "7": 574,
+      "8": 5
+    },
+    "total": 166650
+  }
+}

@@ -1,0 +1,326 @@
+[
+  {
+    "record": 9555,
+    "project": "saltstack/salt",
+    "path": "salt/modules/debian_ip.py",
+    "function": "build_network_settings",
+    "span": [
+      1453,
+      1538
+    ],
+    "guard": 1507,
+    "domain": [
+      1,
+      2
+    ],
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "d5a25a1814343c5cc868275d9146619850be74e6",
+      "git_blob": "ff08ce8bc1e78b5aa24550379903b2bd228c684c",
+      "sha256": "9da55f3cbd04f724bf5010e9a16a411d9089aa3c5bdd22ea4ac6f2ea86086226"
+    },
+    "after": {
+      "commit": "faf171f7674aea8559f8d73a7c376a2481920255",
+      "git_blob": "179bdaac047ed622417ce1855ef5fe216ab32e58",
+      "sha256": "c551178657dd8898f9fd4249c2e6e43a3db5c43dde421f5b8ebbc06f62025607"
+    }
+  },
+  {
+    "record": 9652,
+    "project": "evhub/coconut",
+    "path": "coconut/compiler/compiler.py",
+    "function": "math_match_funcdef_handle",
+    "span": [
+      253,
+      258
+    ],
+    "guard": 255,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "Apache-2.0",
+    "license_path": "LICENSE.txt",
+    "before": {
+      "commit": "4943ffdef1deab59751163bc4965e4c1e34a3445",
+      "git_blob": "f73a391533b14ba9096ac11070ef29a62a2908e6",
+      "sha256": "f41082214f88f94696a6299afca9a0708d5c4dfcb86e1cff4336fafaa2b85117"
+    },
+    "after": {
+      "commit": "e7754d5d3cecc7b718c5e7aea7e6af7d77e68226",
+      "git_blob": "17e6df611a4e85d8f3b56bbefcab67f6fb14b67d",
+      "sha256": "abae0684ecb2ebdd0e8f7b0e7199a7690db15b1651c972624c2078b9a88b7ea2"
+    }
+  },
+  {
+    "record": 24133,
+    "project": "sphinx-doc/sphinx",
+    "path": "utils/check_sources.py",
+    "function": "check_style_and_encoding",
+    "span": [
+      57,
+      79
+    ],
+    "guard": 60,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "BSD-2-Clause",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "4660d9b3bea5c822b871f8726b38a94420e7d0ae",
+      "git_blob": "e9b1c311ea20b695994185d85be4b3c9d386e82a",
+      "sha256": "a904b43dacddf4618f4d15903b315edc660d1ccf7d5cc0126605bd04b9778a78"
+    },
+    "after": {
+      "commit": "a1a80ab509fbf01aa459e0ec5a5c9b66f011ee47",
+      "git_blob": "447c3a637dd4f7e5fb39412474c9bb5dda46e170",
+      "sha256": "82c7d1698c85559613bb6bfe409fca9c49d092f5d3e8b07ce69edc0c87b17d6c"
+    }
+  },
+  {
+    "record": 30754,
+    "project": "python/mypy",
+    "path": "mypy/stubtest.py",
+    "function": "verify_var",
+    "span": [
+      653,
+      682
+    ],
+    "guard": 658,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "3162788f0702ce2561351b7ef3659484998d9cc5",
+      "git_blob": "de0f402e58352dd9ca0d89a1f2f5380748bf6384",
+      "sha256": "c22496de9188afe77ff03be5d74665e04c00d711d88a95e8bd2308a4d86e251d"
+    },
+    "after": {
+      "commit": "ea3f83fa866d59d76400df502bdfbff8182cfdbc",
+      "git_blob": "5b8d71be6c18f75ddd2b2af29885f8f15ed3668f",
+      "sha256": "87851aea10f545aa31772b7f6740389a7182446b3194b0094d8e2f501401509f"
+    }
+  },
+  {
+    "record": 38782,
+    "project": "encode/django-rest-framework",
+    "path": "rest_framework/fields.py",
+    "function": "get_value",
+    "span": [
+      1382,
+      1391
+    ],
+    "guard": 1387,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "BSD-2-Clause",
+    "license_path": "LICENSE.md",
+    "before": {
+      "commit": "08d60f5cc2ca1be2c58bca159853a0ee84f8b058",
+      "git_blob": "1d12b1d92e47e3805f37b33c4ab1e04441404930",
+      "sha256": "d084424fa3bd4d519fad83a4642a5a175428c04daab06d8ca747397468b341de"
+    },
+    "after": {
+      "commit": "0078f661048fba5f71a44ee2d10334197f1181b7",
+      "git_blob": "772f39e3dce4cf33507f34efdc6470253148a970",
+      "sha256": "7d6eaf0bf9ea36c35e448bd4d3ce11956c395a8cd65bc4bdf63ae482dddebc30"
+    }
+  },
+  {
+    "record": 39931,
+    "project": "buildbot/buildbot",
+    "path": "master/buildbot/status/builder.py",
+    "function": "asDict_async",
+    "span": [
+      626,
+      642
+    ],
+    "guard": 633,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "GPL-2.0-only",
+    "license_path": "master/COPYING",
+    "before": {
+      "commit": "b08250e05ec0d9782413b81e3e7723cd646f7b96",
+      "git_blob": "0b51c93be2aea02880958d6efe7a0240eae2a170",
+      "sha256": "be81a11fef046cff15bcde4358fafbe81d97b4cf79ab166c867eb07a88b94413"
+    },
+    "after": {
+      "commit": "f1f61e3021f4bbb789433dd3173c04ba12c80897",
+      "git_blob": "7bbb32df87d039c196c0b82c3aed2606660cf82d",
+      "sha256": "e3ef0a08118bc5a0a9552b278179e44e6064b75f8f2a1ea67f1c3aea8eb0a1a2"
+    }
+  },
+  {
+    "record": 41949,
+    "project": "evhub/coconut",
+    "path": "coconut/compiler.py",
+    "function": "add_paren_proc",
+    "span": [
+      562,
+      567
+    ],
+    "guard": 564,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "Apache-2.0",
+    "license_path": "LICENSE.txt",
+    "before": {
+      "commit": "b0a36b31555e6bc25ded634bfe6e2f61324018b0",
+      "git_blob": "7bd9565abd3b632d4c4df124ca68b515be396677",
+      "sha256": "122a32da7d8ee17d28059c03f7cbb0da19b12955d2ea54451c8b9fee9919dc25"
+    },
+    "after": {
+      "commit": "f8885421d3473a134f9b6d6acfe764c58a7bded3",
+      "git_blob": "83bcdb3388a4e6d0d34244d9f5934699c337afa3",
+      "sha256": "57ddaa81123e4f960d96421c4c1039c166c571fff4bd0c4f39877429e9bad900"
+    }
+  },
+  {
+    "record": 45135,
+    "project": "PokemonGoF/PokemonGo-Bot",
+    "path": "pokemongo_bot/cell_workers/pokemon_transfer_worker.py",
+    "function": "work",
+    "span": [
+      15,
+      74
+    ],
+    "guard": 23,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "bd5518f8bdfe64ea04a0d6c9f27c06b09f130a45",
+      "git_blob": "073743acadede76ec53808548f6748440ee13e79",
+      "sha256": "4ce3ff3735d9408962df3ca8f2b5cfd78ca5c4ce28354413d7e08519acf34123"
+    },
+    "after": {
+      "commit": "434cb3a38da9675d304f5b916b1a235be6cb7ed4",
+      "git_blob": "9030272a15811ec1df024518b4ffb55e61149374",
+      "sha256": "ccfa40fa9ec4e56bcc7a08f5472aefe956e8475257de7c9883fe7cac3becedbc"
+    }
+  },
+  {
+    "record": 49187,
+    "project": "zulip/zulip",
+    "path": "zerver/lib/actions.py",
+    "function": "check_attachment_reference_change",
+    "span": [
+      3349,
+      3372
+    ],
+    "guard": 3371,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "Apache-2.0",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "08d2aaf25822315f342dbb45b7d0377b18331503",
+      "git_blob": "dcc15c10d146506708d0fcdb0eebe8dbde7a72e5",
+      "sha256": "434cd2a2d66d4b02196f904b15c37b3775d73a49ae49ef76714f25f9331a8760"
+    },
+    "after": {
+      "commit": "1a70fac883c2c8cb683a74a0aba0497faaad5add",
+      "git_blob": "e8dc3b10c439205e405c3d8b7603916549fe76b5",
+      "sha256": "13c3f8db4997d8a51d77139852d2252c17952824742302cc25d3e155915e5e73"
+    }
+  },
+  {
+    "record": 62096,
+    "project": "angr/angr",
+    "path": "angr/concretization_strategies/single.py",
+    "function": "_concretize",
+    "span": [
+      8,
+      11
+    ],
+    "guard": 10,
+    "domain": [
+      0,
+      2
+    ],
+    "license": "BSD-2-Clause",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "f33796c257bf58503db871c36509af811a04e213",
+      "git_blob": "6d4033be553cf5ef0d88d44655a6506ed5fbe395",
+      "sha256": "08500606ce655e28014015777be8fc90c04724617ec2acf53a3f3bdce5a7b8fd"
+    },
+    "after": {
+      "commit": "f18f5a4c2722bab58212ae8408a5acbc36385695",
+      "git_blob": "d2469941f014275b92350691b7dd9cd0c83220ba",
+      "sha256": "303668cf519be4b822d0874b322e5a21cfc2965d6f586fa5d76c35bc7cffac60"
+    }
+  },
+  {
+    "record": 62166,
+    "project": "twisted/twisted",
+    "path": "src/twisted/mail/bounce.py",
+    "function": "generateBounce",
+    "span": [
+      37,
+      110
+    ],
+    "guard": 102,
+    "domain": [
+      1,
+      100
+    ],
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "50c200c6ba3e36e20db404e5df1275d07f8bddf1",
+      "git_blob": "ca80c03b3cb96b25b55d8f28a6305fefd58045e3",
+      "sha256": "a88f09db2c63d9d8adbc6b93e3bb780b93b2431c7f7050602128e68ecf0f4fd8"
+    },
+    "after": {
+      "commit": "3788c6d841b39e3ec5b7e2063c7eacc834b7fe67",
+      "git_blob": "d29293fce765d2239a5df9b8d047706ba59955e3",
+      "sha256": "fe7c97f5b58d8b1c02360949199587b1c5ec5c7f809255cc41d43c6cd3ec5ba9"
+    }
+  },
+  {
+    "record": 64687,
+    "project": "readthedocs/readthedocs.org",
+    "path": "readthedocs/projects/models.py",
+    "function": "conf_file",
+    "span": [
+      521,
+      552
+    ],
+    "guard": 543,
+    "domain": [
+      0,
+      100
+    ],
+    "license": "MIT",
+    "license_path": "LICENSE",
+    "before": {
+      "commit": "ad8a789ad29b1458a18909e0eb0203c3c21bfab0",
+      "git_blob": "1ebfdb0d46332a6bda4581016fffc0199d0df4e6",
+      "sha256": "e49fdd0c964c8d58b4f7c86627b7362830871c715a6aea7957c4420b4ae9c337"
+    },
+    "after": {
+      "commit": "534ef08aee4b1cc0a65f6d70501507f05ef7564a",
+      "git_blob": "dd531e2ae98a7b4baf9a65e263dde17c91fdd814",
+      "sha256": "b49bb55f617a64ba91379b414cef0f91bcb40c1d51fc135b1118aa8b8830043a"
+    }
+  }
+]
