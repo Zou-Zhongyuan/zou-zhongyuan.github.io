@@ -11,6 +11,9 @@
   </script>
   <meta name="description" content="Zhongyuan Zou — 极简交互式系统与机器学习评测实验室。">
   <title>Zhongyuan Zou</title>
+  <meta property="og:title" content="Zhongyuan Zou · 点开试试">
+  <meta property="og:description" content="72 秒看完我的 GitHub 作品集。从三指拖动和校园派单，到推荐排序实验。">
+  <meta property="og:image" content="https://zou-zhongyuan.github.io/media/showreel.webp">
   <style>
     :root {
       interpolate-size: allow-keywords;
@@ -1265,6 +1268,58 @@
       .island-divider { display: none; }
       .bento-card { border-radius: 22px; }
     }
+    /* Keep the film visible beside the introduction or directly below the name. */
+    .hero { padding-block: clamp(2.2rem, 5vw, 5rem); }
+    .hero-content {
+      display: grid;
+      align-items: center;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 0 clamp(1.8rem, 3.5vw, 3.5rem);
+      inline-size: min(1232px, calc(100% - 4.5rem));
+      text-align: start;
+    }
+    .hero-content h1 { font-size: clamp(2.6rem, 4.55vw, 4rem); }
+    .hero-statement { margin-inline: 0; max-inline-size: none; font-size: clamp(1.12rem, 1.65vw, 1.43rem); line-height: 1.55; }
+    .hero-content .cta-row { justify-content: flex-start; gap: .65rem; }
+    .hero-content .apple-btn { padding: .62rem 1rem; font-size: .88rem; }
+    .reel { grid-column: 2; grid-row: 1 / 3; margin: 0; min-inline-size: 0; scroll-margin-block-start: 4rem; }
+    .reel video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #101115;
+      border-radius: clamp(12px, 1.4vw, 22px);
+      box-shadow: 0 18px 45px -22px rgba(0,0,0,.4), 0 0 0 1px var(--hairline);
+    }
+    .reel video:fullscreen { object-fit: contain; border-radius: 0; height: 100%; }
+    .reel figcaption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .45rem;
+      margin: .65rem .2rem 0;
+      font-size: .88rem;
+      font-weight: 550;
+    }
+    .reel time { color: var(--secondary); font: .82rem var(--font-mono); margin-left: .38rem; }
+    .reel-actions { display: flex; gap: .9rem; align-items: baseline; }
+    .reel-actions button { background: none; border: none; padding: .25rem 0; color: var(--accent); }
+    .reel-actions button:hover { text-decoration: underline; }
+    .hero-name { align-self: end; }
+    .hero-intro { align-self: start; }
+    @media (max-width: 950px) {
+      .hero-content { grid-template-columns: minmax(0, 1fr); inline-size: min(720px, calc(100% - 2rem)); text-align: center; }
+      .hero-name { margin-bottom: .42rem; }
+      .hero-content .eyebrow { font-size: clamp(.68rem, 2.8vw, .81rem); }
+      .hero-content h1 { font-size: clamp(2.1rem, 8vw, 3rem); }
+      .reel { grid-row: 2; grid-column: 1; margin-bottom: 1.8rem; scroll-margin-block-start: 1.6rem; }
+      .reel figcaption { font-size: .82rem; }
+      .hero-statement { margin-bottom: 1.35rem; font-size: clamp(1rem, 4vw, 1.25rem); }
+      .hero-content .cta-row { justify-content: center; }
+      .hero-content .apple-btn { font-size: .82rem; padding: .5rem .94rem; }
+    }
   </style>
 </head>
 <body>
@@ -1290,15 +1345,34 @@
   <section class="hero" id="top">
     <div class="hero-glow" aria-hidden="true"></div>
     <div class="stage hero-content">
-      <p class="eyebrow hero-stagger" style="--d: 0.04s">Xiamen University Malaysia · Software Engineering</p>
-      <h1 class="hero-stagger" style="--d: 0.12s">Zhongyuan Zou.</h1>
-      <p class="hero-statement hero-stagger" style="--d: 0.2s">
-        用严密的离线协议与确定性状态机，<br><span class="tone-muted">丈量推荐排序与智能体系统的真实边界。</span>
-      </p>
-      <div class="cta-row hero-stagger" style="--d: 0.28s">
-        <a class="apple-btn apple-btn-primary" href="#ranklab">体验 RankLab 排序反转 ↓</a>
-        <a class="apple-btn apple-btn-glass" href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow" target="_blank" rel="noopener">Campus Checkout 源码 ↗</a>
-        <a class="apple-btn apple-btn-glass" href="#article-rank-inversion">RankLab 案例研究 ↓</a>
+      <div class="hero-name">
+        <p class="eyebrow hero-stagger" style="--d: 0.04s">Xiamen University Malaysia · Software Engineering</p>
+        <h1 class="hero-stagger" style="--d: 0.12s">Zhongyuan Zou.</h1>
+      </div>
+      <figure class="reel" id="showreel">
+        <video id="reel-player" controls playsinline muted preload="metadata" width="1600" height="900"
+               aria-label="点开试试，Zhongyuan Zou 的 GitHub 作品集" poster="media/showreel.webp">
+          <source src="media/showreel.mp4" type="video/mp4">
+          <track kind="subtitles" srclang="en" label="English" src="media/showreel.en.vtt">
+          <a href="media/showreel.mp4">观看 MP4</a>
+        </video>
+        <figcaption>
+          <span>点开试试 · 作品集 <time datetime="PT1M12S">01:12</time></span>
+          <span class="reel-actions">
+            <button hidden type="button" id="reel-sound" aria-controls="reel-player">打开声音</button>
+            <a href="media/showreel.mp4" aria-label="直接打开 72 秒作品集 MP4">MP4 ↗</a>
+          </span>
+        </figcaption>
+      </figure>
+      <div class="hero-intro">
+        <p class="hero-statement hero-stagger" style="--d: 0.2s">
+          用严密的离线协议与确定性状态机，<br><span class="tone-muted">丈量推荐排序与智能体系统的真实边界。</span>
+        </p>
+        <div class="cta-row hero-stagger" style="--d: 0.28s">
+          <a class="apple-btn apple-btn-primary" href="#ranklab">体验 RankLab 排序反转 ↓</a>
+          <a class="apple-btn apple-btn-glass" href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow" target="_blank" rel="noopener">Campus Checkout 源码 ↗</a>
+          <a class="apple-btn apple-btn-glass" href="#article-rank-inversion">RankLab 案例研究 ↓</a>
+        </div>
       </div>
     </div>
   </section>
@@ -2498,6 +2572,39 @@ assert export_status(51) == (False, 0, False)</code></pre>
       }
       addEventListener('hashchange', openHash);
       openHash();
+    })();
+  </script>
+  <script>
+    (() => {
+      const player = document.getElementById('reel-player');
+      const sound = document.getElementById('reel-sound');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const updateSound = () => {
+        sound.textContent = player.muted || !player.volume ? '打开声音' : '静音';
+      };
+      sound.hidden = false;
+      sound.addEventListener('click', () => {
+        if (player.muted || !player.volume) {
+          if (!player.volume) player.volume = 1;
+          player.muted = false;
+          if (player.paused) player.play().catch(() => {});
+        } else {
+          player.muted = true;
+        }
+      });
+      player.addEventListener('volumechange', updateSound);
+      // Start once, and leave subsequent playback decisions to the viewer.
+      if (!reduced.matches && !navigator.connection?.saveData &&
+          ['', '#top', '#showreel'].includes(location.hash)) {
+        player.muted = true;
+        player.play().catch(() => {}); // Native controls remain available.
+      }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+          if (!entry.isIntersecting && !document.pictureInPictureElement &&
+              !document.fullscreenElement && !player.webkitDisplayingFullscreen) player.pause();
+        }).observe(player);
+      }
     })();
   </script>
 </body>
