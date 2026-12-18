@@ -153,10 +153,13 @@
     <div class="row transfer-actions">
       <button id="transfer-reset">49、50、51</button>
       <button id="transfer-best">1、50、51</button>
+      <button id="transfer-low">0、1、2</button>
       <button id="transfer-example">1、2、91</button>
     </div>
     <p class="muted">按钮同步更改上方导出实验的输入。页面根据已记录的历史运行结果更新，比较方式可单独切换。</p>
     <p><a href="#suite">自选输入 ↑</a>　<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary/field">源码清单与复现方法 ↗</a></p>
+    <p><strong>选点时先拿掉一个项目。</strong>每轮只用其余项目选择三点，得分相同时取字典序第一组。八轮下来，留出的函数共命中 6 对。简单地固定测 0、1、2，反而命中 7 对。</p>
+    <p>留出 mypy 时，485 个并列最优组合中只有 5 个测了关键长度 2。这是查看数据后的分析，样本较小。<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/boundary/corpus/TRANSFER.md">核对八轮训练与测试结果 ↗</a></p>
     <details class="field-limits">
       <summary>哪些项目没观察到行为差异？</summary>
       <p>另三对的长度范围不同。Salt 取 1 至 2，angr 取 0 至 2，Twisted 取 1 至 100。它们单独报告，不参与九对函数的同预算比较。</p>

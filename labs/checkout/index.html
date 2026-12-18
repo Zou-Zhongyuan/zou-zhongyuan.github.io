@@ -203,7 +203,8 @@
 <section class="section" id="identification" aria-labelledby="probe-title">
   <div><div class="small">01.3　/　Identifiability</div><h2 id="probe-title">为什么至少要七项？</h2>
   <p>三种事件 ID、两种付款金额产生 46 种提交历史。按订单与付款状态分成六组后，仍有 216 对历史需要鉴别。</p>
-  <p>遍历回调子集，最好的六项仍留下两对。七项第一次实现全区分，共有 72 种最优选法。</p></div>
+  <p>保留四种结果，遍历回调子集，最好的六项仍留下两对。七项第一次实现全区分，共有 72 种最优选法。</p>
+  <p>每次选出能区分最多新历史对的回调，遇到并列时尝试所有选法。这种贪心策略在三项预算下只能区分 190 对，穷举可达 192 对。到七项时，贪心的所有路径都达到最优。</p></div>
   <div class="card">
     <h3>不同预算下，最多能区分多少对？</h3>
     <div class="stats-select"><label for="model-view">模拟器的返回信息</label><select id="model-view">
@@ -248,7 +249,9 @@
 </section>
 <section class="section" id="method" aria-labelledby="method-title">
   <div><div class="small">01.6　/　Replication</div><h2 id="method-title">相关工作与复现</h2>
-    <p>经典状态辨识研究考察怎样区分不同状态。这里限定每次只发一条回调，且每次先还原历史副本。测得的预算没有计入重建成本。</p>
+    <p><a href="https://doi.org/10.1109/TSE.2025.3604472">Türker 等（2025）</a>研究如何降低状态辨识中的重置与转移成本。这里每次只发一条回调，且先还原历史副本。七项可能需要七次还原，预算未计入重建成本。</p>
+    <p><a href="https://doi.org/10.1145/2815400.2815416">Lee 等（2015）</a>的 RIFL 通过持久化完成记录让重试取回旧结果。这里四个库的内存配置也会返回原回执，模拟器则给出当前快照。单凭回执相同无法推断崩溃后还能恢复。</p>
+    <p><a href="https://doi.org/10.1016/j.is.2016.07.011">Suriadi 等（2017）</a>归纳了事件日志中的质量问题。上面的采购和零售分析只统计选定字段会合并多少行，未将这些行标为错误。</p>
     <p><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/blob/main/RELATED_WORK.md">阅读十二篇论文与两份接口文档的对照 ↗</a></p>
     <p>19 种操作包括 18 种回调与一次日志恢复。遍历长度 1 到 4 的全部非空序列，比较应答、当前快照、历史、事件索引与日志。</p>
     <p>结果适用于这个有限模型及指定故障。实验未接入商家、真实支付网关，也未模拟断电或跨机故障。</p></div>

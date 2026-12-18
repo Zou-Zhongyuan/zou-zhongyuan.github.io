@@ -147,6 +147,7 @@ const commonCases = field.cases.filter(c => c.domain[0] === 0 && c.domain[1] ===
 const fieldPresets = [
   [$("transfer-reset"), choices.upper],
   [$("transfer-best"), choices.best],
+  [$("transfer-low"), [0,1,2]],
   [$("transfer-example"), field.triples.examples[0]]
 ];
 const fieldNames = {
