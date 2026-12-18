@@ -1,0 +1,398 @@
+{
+  "CommonsLang": {
+    "change": {
+      "compile_error": "no suitable method found for format(long,String,boolean)",
+      "exit": 1,
+      "tests": null
+    },
+    "parent": {
+      "compile_error": "no suitable method found for format(long,String,boolean)",
+      "exit": 1,
+      "tests": null
+    }
+  },
+  "GCViewer": {
+    "change": {
+      "compile_counts": [
+        79,
+        25
+      ],
+      "distinct_ids": 57,
+      "errors": 0,
+      "exit": 0,
+      "failed": [],
+      "failures": 0,
+      "probes": [
+        {
+          "input": -1,
+          "lines": [
+            324
+          ],
+          "stdout": [
+            "-1\t1\t2.0\t2.0"
+          ]
+        },
+        {
+          "input": 0,
+          "lines": [
+            324
+          ],
+          "stdout": [
+            "0\t2\t2.0\t1.0"
+          ]
+        },
+        {
+          "input": 1,
+          "lines": [
+            324
+          ],
+          "stdout": [
+            "1\t2\t3.0\t1.5"
+          ]
+        }
+      ],
+      "reports": 1,
+      "skipped": 0,
+      "test_ids_sha256": "b2d3bf55707b83ee1dbe95a17686036b7e2751a5b1e6a337c013160a2fe86e53",
+      "tests": 57
+    },
+    "parent": {
+      "compile_counts": [
+        79,
+        25
+      ],
+      "distinct_ids": 57,
+      "errors": 0,
+      "exit": 1,
+      "failed": [
+        [
+          "com.tagtraum.perf.gcviewer.imp.TestDataReaderSun1_6_0G1#testG1GcVerbose",
+          "avg interval expected:<0.04026167> but was:<0.040275201612903225>"
+        ]
+      ],
+      "failures": 1,
+      "probes": [
+        {
+          "input": -1,
+          "lines": [
+            324
+          ],
+          "stdout": [
+            "-1\t1\t2.0\t2.0"
+          ]
+        },
+        {
+          "input": 0,
+          "lines": [
+            324
+          ],
+          "stdout": [
+            "0\t1\t2.0\t2.0"
+          ]
+        },
+        {
+          "input": 1,
+          "lines": [
+            324
+          ],
+          "stdout": [
+            "1\t2\t3.0\t1.5"
+          ]
+        }
+      ],
+      "reports": 1,
+      "skipped": 0,
+      "test_ids_sha256": "b2d3bf55707b83ee1dbe95a17686036b7e2751a5b1e6a337c013160a2fe86e53",
+      "tests": 57
+    }
+  },
+  "Jackson": {
+    "change": {
+      "compile_counts": [
+        373,
+        280
+      ],
+      "distinct_ids": 1239,
+      "errors": 0,
+      "exit": 0,
+      "failed": [],
+      "failures": 0,
+      "probes": [
+        {
+          "input": 1,
+          "lines": [
+            110
+          ],
+          "stdout": [
+            "1\tsecond-map"
+          ]
+        },
+        {
+          "input": 2,
+          "lines": [
+            110
+          ],
+          "stdout": [
+            "2\tnull"
+          ]
+        },
+        {
+          "input": 3,
+          "lines": [
+            110
+          ],
+          "stdout": [
+            "3\tnull"
+          ]
+        }
+      ],
+      "reports": 237,
+      "skipped": 0,
+      "test_ids_sha256": "38dea25066b263ceab3775bf794573f971a220b5f8a1411bc1459dd2371ef772",
+      "tests": 1239
+    },
+    "parent": {
+      "compile_counts": [
+        373,
+        280
+      ],
+      "distinct_ids": 1239,
+      "errors": 0,
+      "exit": 0,
+      "failed": [],
+      "failures": 0,
+      "probes": [
+        {
+          "input": 1,
+          "lines": [
+            110
+          ],
+          "stdout": [
+            "1\tsecond-map"
+          ]
+        },
+        {
+          "input": 2,
+          "lines": [
+            110
+          ],
+          "stdout": [
+            "2\tjava.lang.ArrayIndexOutOfBoundsException"
+          ]
+        },
+        {
+          "input": 3,
+          "lines": [
+            110
+          ],
+          "stdout": [
+            "3\tnull"
+          ]
+        }
+      ],
+      "reports": 237,
+      "skipped": 0,
+      "test_ids_sha256": "38dea25066b263ceab3775bf794573f971a220b5f8a1411bc1459dd2371ef772",
+      "tests": 1239
+    }
+  },
+  "Joda": {
+    "change": {
+      "compile_counts": [
+        166,
+        157
+      ],
+      "distinct_ids": 4156,
+      "errors": 0,
+      "exit": 0,
+      "failed": [],
+      "failures": 0,
+      "probes": [
+        {
+          "input": 5,
+          "lines": [
+            73,
+            81,
+            135,
+            143
+          ],
+          "stdout": [
+            "widths\t{5=1}",
+            "America/New_York\t5\tEST\tEST\tEST"
+          ]
+        },
+        {
+          "input": 6,
+          "lines": [
+            73,
+            81,
+            135,
+            143
+          ],
+          "stdout": [
+            "widths\t{6=1}",
+            "America/New_York\t6\tEST\tEST\tEST"
+          ]
+        },
+        {
+          "input": 7,
+          "lines": [
+            73,
+            81,
+            135,
+            143
+          ],
+          "stdout": [
+            "widths\t{7=589}",
+            "America/New_York\t7\tEST\tEST\tEST"
+          ]
+        }
+      ],
+      "reports": 1,
+      "skipped": 0,
+      "test_ids_sha256": "121291ca49992e766872451db7aac3ec5af978acd09ad1d661b4cddb7abbeb3c",
+      "tests": 4157
+    },
+    "parent": {
+      "compile_counts": [
+        166,
+        157
+      ],
+      "distinct_ids": 4156,
+      "errors": 0,
+      "exit": 1,
+      "failed": [
+        [
+          "org.joda.time.TestDateTimeZone#testGetName",
+          "expected:<[British Summer Time]> but was:<[+01:00]>"
+        ],
+        [
+          "org.joda.time.TestDateTimeZone#testGetName_berlin",
+          "expected:<[Central European Time]> but was:<[+01:00]>"
+        ],
+        [
+          "org.joda.time.TestDateTimeZone#testGetShortName",
+          "expected:<[BST]> but was:<[+01:00]>"
+        ],
+        [
+          "org.joda.time.TestDateTimeZone#testGetShortName_berlin",
+          "expected:<[CET]> but was:<[+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormat#testFormat_zoneLongText",
+          "2004-06-09T10:20:30.040Z expected:<[Coordinated Universal Time]> but was:<[+00:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormat#testFormat_zoneText",
+          "2004-06-09T10:20:30.040Z expected:<[UTC]> but was:<[+00:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_fullDateTime",
+          "expected:<...04 10:20:30 o'clock [BST]> but was:<...04 10:20:30 o'clock [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_fullTime",
+          "expected:<10:20:30 o'clock [BST]> but was:<10:20:30 o'clock [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_longDateTime",
+          "expected:<... June 2004 10:20:30 [BST]> but was:<... June 2004 10:20:30 [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_longTime",
+          "expected:<10:20:30 [BST]> but was:<10:20:30 [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_mediumFullDateTime",
+          "expected:<...04 10:20:30 o'clock [BST]> but was:<...04 10:20:30 o'clock [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_mediumLongDateTime",
+          "expected:<...9-Jun-2004 10:20:30 [BST]> but was:<...9-Jun-2004 10:20:30 [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_shortFullDateTime",
+          "expected:<...04 10:20:30 o'clock [BST]> but was:<...04 10:20:30 o'clock [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatStyle#testForStyle_shortLongDateTime",
+          "expected:<09/06/04 10:20:30 [BST]> but was:<09/06/04 10:20:30 [+01:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatter#testZoneNameNearTransition",
+          "expected:<...05-10-30 01:00:00.0 [Eastern Daylight Time]> but was:<...05-10-30 01:00:00.0 [-04:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatter#testZoneShortNameNearTransition",
+          "expected:<...05-10-30 01:00:00.0 [EDT]> but was:<...05-10-30 01:00:00.0 [-04:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatterBuilder#test_printParseLongName",
+          "expected:<2011-01-04 12:30 [Greenwich Mean Time]> but was:<2011-01-04 12:30 [+00:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatterBuilder#test_printParseLongNameWithLookup",
+          "expected:<2011-01-04 12:30 [Greenwich Mean Time]> but was:<2011-01-04 12:30 [+00:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatterBuilder#test_printParseShortName",
+          "expected:<2011-01-04 12:30 [GMT]> but was:<2011-01-04 12:30 [+00:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatterBuilder#test_printParseShortNameWithAutoLookup",
+          "expected:<2011-01-04 12:30 [EST]> but was:<2011-01-04 12:30 [-05:00]>"
+        ],
+        [
+          "org.joda.time.format.TestDateTimeFormatterBuilder#test_printParseShortNameWithLookup",
+          "expected:<2011-01-04 12:30 [GMT]> but was:<2011-01-04 12:30 [+00:00]>"
+        ]
+      ],
+      "failures": 21,
+      "probes": [
+        {
+          "input": 5,
+          "lines": [
+            73,
+            81,
+            135,
+            143
+          ],
+          "stdout": [
+            "widths\t{5=1}",
+            "America/New_York\t5\tEST\tEST\tEST"
+          ]
+        },
+        {
+          "input": 6,
+          "lines": [
+            73,
+            81,
+            135,
+            143
+          ],
+          "stdout": [
+            "widths\t{6=1}",
+            "America/New_York\t6\tEST\tnull\tnull"
+          ]
+        },
+        {
+          "input": 7,
+          "lines": [
+            73,
+            81,
+            135,
+            143
+          ],
+          "stdout": [
+            "widths\t{7=589}",
+            "America/New_York\t7\tEST\tnull\tnull"
+          ]
+        }
+      ],
+      "reports": 1,
+      "skipped": 0,
+      "test_ids_sha256": "121291ca49992e766872451db7aac3ec5af978acd09ad1d661b4cddb7abbeb3c",
+      "tests": 4157
+    }
+  }
+}

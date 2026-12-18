@@ -80,6 +80,12 @@
   .java-entry { font-size:13px; gap:6px }
   .java-entry small { display:block; margin-left:0 }
 }
+#native-select { width:100%; font-size:16px; margin:6px 0 16px; font-weight:600 }
+#native-scores { display:flex; gap:1.3em; flex-wrap:wrap; margin:0 0 14px; padding:15px 0; border-block:1px solid var(--line) }
+#native-scores b { display:block; font:600 clamp(21px,2.7vw,32px) var(--mono); color:var(--accent) }
+#native-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(148px,100%),1fr)); background:var(--plot); padding:17px; gap:14px; border-radius:7px; color:var(--pale) }
+#native-pair strong { color:white; display:block; margin-top:4px; overflow-wrap:anywhere; line-height:1.4; font-family:var(--mono); font-size:16px }
+#native-scope { font-size:14px; overflow-wrap:anywhere }
 </style>
 <script defer src="data.js"></script>
 <script defer src="field-data.js"></script>
@@ -96,7 +102,7 @@
   <div><div class="small">02 / 02　·　Mutation testing</div>
   <h1>Boundary Atlas<span>.</span></h1>
   <p>一次最多导出 50 条记录。只测 49、50、51，会漏掉哪些错误？</p></div>
-  <div class="jump"><a href="#field">历史函数 ↓</a><a href="#java">Java 对照 ↓</a><a href="#method">方法与复现 ↓</a></div>
+  <div class="jump"><a href="#field">历史函数 ↓</a><a href="#projects">原项目验证 ↓</a><a href="#java">Java 对照 ↓</a><a href="#method">方法与复现 ↓</a></div>
 </header>
 <noscript>请启用 JavaScript 操作实验，或通过 GitHub 阅读证明、测试和数据。</noscript>
 <figure>
@@ -203,7 +209,7 @@
     <h2 id="java-title">漏掉相等点，代价有多大？</h2>
     <p>例如把 <code>x &lt; 50</code> 改成 <code>x ≤ 50</code>，只测 49 和 51 时，两次比较都给出一样的答案。加入 50，差异才出现。</p>
     <p id="java-scope"></p>
-    <p>每个比较符只按小于、等于、大于三种有序关系计算。没有编译或运行 Java 项目，也无法据此判断分支能否到达或输出是否改变。</p>
+    <p>每个比较符只按小于、等于、大于三种有序关系计算。1,104 处变更的统计只看谓词。下方另选三个项目在 JVM 中用断点检查路径和返回值。</p>
     <p><a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary/corpus">Java 语料与分析代码 ↗</a>　<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/boundary/RELATED_WORK.md">相关工作 ↗</a></p>
   </div>
   <div class="card">
@@ -215,8 +221,40 @@
     <p class="muted" id="java-interval"></p>
   </div>
 </section>
+<section class="section" id="projects" aria-labelledby="projects-title">
+  <div>
+    <div class="small">02.5　/　Project tests</div>
+    <h2 id="projects-title">原有测试都通过了，边界就没问题吗？</h2>
+    <p>Jackson 的两个版本各执行 1,239 次原生测试，都没有失败。换成有两个参数的构造器，再查询索引 2，旧版抛出异常，新版返回空值。</p>
+    <p>从历史样本中选取两个 Python 项目和三个 Java 项目，在各自的完整源码树上运行原生测试入口，再单独对照边界输入。Java 的六处修改都用断点核验执行路径。这里展示选定案例，不外推到所有项目。</p>
+    <details>
+      <summary>还保留了哪些失败和阴性结果？</summary>
+      <p>Apache Commons Lang 两版均因缺少指定签名的方法而编译失败，未进入测试。Twisted 只运行退信模块，每版 3 项均通过。起始偏移为 0 时，100 个输入的正文都相同。把偏移改为 1 后全部不同，同时变动的文件定位逻辑也是可能原因。</p>
+    </details>
+    <p><a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary/projects/python">Python 复现与失败记录 ↗</a>　<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary/projects/java">Java 构建与断点 ↗</a></p>
+  </div>
+  <div class="card">
+    <label for="native-select" class="muted">选择项目，对照修改前后的结果</label>
+    <select id="native-select">
+      <option value="Jackson">Jackson Databind</option>
+      <option value="DRF">Django REST framework</option>
+      <option value="Sphinx">Sphinx</option>
+      <option value="GCViewer">GCViewer</option>
+      <option value="Joda">Joda-Time</option>
+    </select>
+    <div aria-live="polite">
+      <div id="native-scores">
+        <div><b id="native-ran"></b>每版测试执行数</div>
+        <div><b id="native-fails"></b>失败数 · 旧 → 新</div>
+      </div>
+      <p id="native-input"></p>
+      <div id="native-pair"><div>修改前<strong id="native-left"></strong></div><div>修改后<strong id="native-right"></strong></div></div>
+      <p class="muted" id="native-scope"></p>
+    </div>
+  </div>
+</section>
 <section class="section" id="method" aria-labelledby="method-title">
-  <div><div class="small">02.5　/　Replication</div><h2 id="method-title">方法与复现</h2>
+  <div><div class="small">02.6　/　Replication</div><h2 id="method-title">方法与复现</h2>
     <p>输入是非负整数。1 至 50 可以导出，返回能否导出、剩余额度和是否刚好满额。拒绝时余量归零。非法类型和负数另做单元测试。</p>
     <p>实验在 14 种上限与取值范围下重复。检出率描述给定代码修改下的表现，不能预测真实缺陷出现的概率。</p></div>
   <div class="card">

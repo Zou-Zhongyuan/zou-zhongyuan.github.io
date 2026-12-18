@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Campus Checkout · 回调历史辨识实验</title>
-<meta name="description" content="对照四个开源幂等库的六种配置，分析 BPI 2019 与 UCI Online Retail II 记录，并复现本地订单模型的回调、冲突和恢复实验。">
+<meta name="description" content="比较 Stripe 与 Square 两个支付 SDK 的真实重试行为、四个幂等库的六种配置和公开交易记录。支付 SDK 在本机运行，接收端效果由实验模拟。">
 <link rel="stylesheet" href="../lab.css">
 <style>
 .probes { display:grid; grid-template-columns: auto repeat(6,minmax(0,1fr)); gap: 6px; text-align: center; align-items: center; font: 13px var(--mono) }
@@ -29,7 +29,7 @@
 .study-index span { font:12px var(--mono); color:var(--muted) }
 .field-links { margin-top:18px; font-size:14px }
 .field-links a { display:inline-block; margin: 0 16px 6px 0 }
-#systems,#records,#identification,#system-tools { scroll-margin-top: 18px }
+#retries,#systems,#records,#identification,#system-tools { scroll-margin-top: 18px }
 #systems table { table-layout:fixed; width:100% }
 #systems th,#systems td { vertical-align:middle }
 #systems th:first-child { width:38% }
@@ -70,6 +70,46 @@
 .budget-line { display:grid; align-items:center; grid-template-columns:48px 1fr 38px; gap:12px; font-size:13px; line-height:2.15 }
 .budget-line div { background:var(--soft) }
 .budget-line i { display:block; background:var(--bright); height:8px }
+#retries { row-gap:28px }
+#retries .small { margin-bottom:10px }
+#retries .card { font-variant-numeric:tabular-nums }
+.study-index .retry-entry { padding:5px 10px; background:var(--accent); border-radius:5px; color:white }
+.study-index .retry-entry span { color:var(--pale) }
+.retry-counts { padding:20px; margin:18px 0; border-radius:10px; color:var(--pale); background:var(--plot); font-size:14px }
+.retry-counts strong { color:white; font-size:17px }
+#retry-count { color:var(--lit); display:inline-block; font:500 48px/1.12 var(--sans); letter-spacing:-.045em; margin-right:6px }
+.retry-timeline { text-align:center }
+.retry-timeline th:first-child,.retry-timeline td:first-child { text-align:left }
+.retry-timeline th { color:var(--muted); font-weight:550 }
+.retry-timeline td { vertical-align:middle }
+.retry-timeline td:last-child { font-size:20px; color:var(--accent); font-weight:600 }
+.retry-timeline tr:last-child td:last-child { color:var(--warn) }
+.retry-timeline td span { background:var(--soft); color:var(--accent); font:13px var(--mono); border-radius:4px; padding:5px 8px }
+.retry-timeline td .skipped { color:var(--muted); background:var(--bg) }
+.retry-timeline td .extra { color:var(--warn); background:#fff0e7 }
+#retry-gap { font-size:20px; font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap }
+.retry-demo { margin-top:12px; padding-top:15px; border-top:1px solid var(--line) }
+#retry-wire { font:600 17px var(--mono); color:var(--accent); margin:10px 0 0 }
+#retries .reports { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; gap:24px }
+#retries .reports a { font-size:13px }
+#report-gc td:nth-child(n+2),.gc-head th:nth-child(n+2) { text-align:right }
+#report-cfpb { display:grid; grid-template-columns:repeat(5,1fr); font-size:13px; gap:7px; text-align:center }
+#report-cfpb b { display:block; color:var(--accent); font:600 18px/1.5 var(--sans) }
+#report-cfpb i { display:block; background:var(--bright); width:66%; margin:0 auto 6px; border-radius:2px 2px 0 0 }
+#report-cfpb div { display:flex; flex-direction:column; justify-content:flex-end; color:var(--muted) }
+@media(max-width:880px) {
+  #retries .reports { grid-template-columns:1fr }
+}
+@media(max-width:580px) {
+  #retries { row-gap:20px }
+  #retries .retry-timeline th,#retries .retry-timeline td { padding:9px 1px }
+  #retries .retry-timeline th { font-size:11px }
+  #retries .retry-timeline td:first-child { width:32% }
+  .retry-timeline td span { font-size:12px; padding:5px }
+  #report-cfpb { font-size:12px; gap:3px }
+  #report-cfpb b { font-size:16px }
+  .study-index .retry-entry { padding:5px 7px }
+}
 </style>
 <script defer src="data.js"></script>
 <script defer src="research.js"></script>
@@ -86,13 +126,15 @@
   <div><div class="small">01 / 02　·　Model-based testing</div>
   <h1>Campus Checkout<span>.</span></h1>
   <p>同样显示“已退款”，再发一条回调，为什么结果会不同？</p></div>
-  <a href="#method">文献与复现 ↓</a>
+  <a href="#retries">三个 503，入账几次？ ↓</a>
 </header>
 <div class="study-index" role="navigation" aria-label="研究章节">
   <a href="#simulator"><span>01</span>回调模拟 ↓</a>
-  <a href="#systems"><span>02</span>四库六配置实测 ↓</a>
-  <a href="#records"><span>03</span>采购与零售记录 ↓</a>
-  <a href="#identification"><span>04</span>最小预算证明 ↓</a>
+  <a class="retry-entry" href="#retries"><span>02</span>支付 SDK 重试 ↓</a>
+  <a href="#systems"><span>03</span>四库六配置实测 ↓</a>
+  <a href="#records"><span>04</span>采购与零售记录 ↓</a>
+  <a href="#identification"><span>05</span>最小预算证明 ↓</a>
+  <a href="#method"><span>06</span>文献与复现 ↓</a>
 </div>
 <noscript>请启用 JavaScript 操作实验，或通过 GitHub 阅读证明、测试和数据。</noscript>
 <figure id="simulator">
@@ -115,9 +157,74 @@
   </div>
   <figcaption>1250 与 1251 表示付款金额，单位为分。每次只比较提交、非法转换、重放、冲突四种结果。页面查询 Python 生成的完整转移表，所有操作均为本地模拟。</figcaption>
 </figure>
+<section class="section" id="retries" aria-labelledby="retries-title">
+  <div>
+    <div class="small">01.1　/　Payment SDK retries</div>
+    <h2 id="retries-title">连收三次 503，入账几次？</h2>
+    <p>同一笔模拟订单，用同一个幂等键连续投递三次。接收端每次都返回 HTTP 503。只看这些响应，无法确定接收端有没有记账。</p>
+    <div class="retry-counts"><strong><span id="retry-count">126</span> 次 POST 送达</strong><br>
+      <span id="retry-size">72 个独立场景 · 86 次 SDK 调用</span></div>
+    <p>实测运行 Stripe 和 Square 的 Python 客户端。Stripe 创建未确认的支付意图，Square 调用创建付款接口。客户端自行决定重试，所有请求都发往本机 HTTP 服务。</p>
+    <p><strong>记账次数由本机接收端模拟。</strong>未使用真实凭据或资金，也没有支付平台的逐单重试日志。这个实验无法估计实际重复扣款率。</p>
+    <div class="field-links">
+      <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/payments">逐次投递与复现 ↗</a>
+      <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/retry">对照分析与报告来源 ↗</a>
+    </div>
+    <div class="retry-demo">
+      <div class="stats-select"><label for="retry-scenario">首次投递时</label>
+        <select id="retry-scenario">
+          <option value="drop_after">处理后断连</option>
+          <option value="503_after">处理后返回 503</option>
+          <option value="429">返回 429</option>
+          <option value="409">返回 409</option>
+          <option value="400">返回 400</option>
+        </select>
+      </div>
+      <div aria-live="polite"><div id="retry-wire"></div><p id="retry-note"></p></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="stats-select"><label for="retry-sdk">支付客户端</label>
+      <select id="retry-sdk"><option value="stripe">Stripe</option><option value="square">Square</option></select>
+    </div>
+    <p id="retry-context" aria-live="polite"></p>
+    <h3>每次 503 后的累计模拟记账次数</h3>
+    <table class="retry-timeline" aria-label="三次投递及累计模拟记账次数">
+      <thead><tr><th>接收端策略</th><th>第 1 次</th><th>第 2 次</th><th>第 3 次</th><th>总计</th></tr></thead>
+      <tbody id="retry-rows"></tbody>
+    </table>
+    <p>处理前即失败，账本没有变化。处理后才返回 503，记住幂等键可让后两次命中缓存。忽略键时，三次投递都会记账。</p>
+    <div class="stats-select"><label for="retry-view">可见信息</label><select id="retry-view">
+      <option value="terminal">仅最终状态</option>
+      <option value="deliveries" selected>每次的键、请求体与状态</option>
+      <option value="with_policy">再加接收端去重策略</option>
+    </select></div>
+    <div class="highlight" aria-live="polite"><span id="retry-gap"></span> 对仍无法区分<br><span id="retry-gap-note"></span></div>
+    <p>这里按场景等权比较。只要两种场景的模拟记账总数不同，就构成一对。观察值不含回执编号或内部账本。</p>
+  </div>
+  <div class="reports">
+    <section class="card" aria-labelledby="gc-title">
+      <h3 id="gc-title">GoCardless · 支付失败率</h3>
+      <p>2020 年第一季度，报告附录有两组同名列。这里只取印刷顺序的第一组。</p>
+      <table aria-label="GoCardless 首组支付失败率">
+        <thead class="gc-head"><tr><th>报告分组</th><th>不重试</th><th>最多重试一次</th></tr></thead>
+        <tbody id="report-gc"></tbody>
+      </table>
+      <p>全球汇总与大型企业组的变化方向相反。商户和交易构成可能不同，这些组间差异无法证明重试的因果效果。</p>
+      <a href="https://assets.ctfassets.net/40w0m41bmydz/7mfnLyge2EzjiJ3SBeNQse/6033929366703fd54d7fb8cb9ab9d8f5/payment-success-index-2020.pdf#page=20">查阅原始报告第 20 页 ↗</a>
+    </section>
+    <section class="card" aria-labelledby="cfpb-title">
+      <h3 id="cfpb-title">美国 CFPB · 请款成功率</h3>
+      <p>美国消费者金融保护局 2016 年网络发薪日贷款报告按请款顺序分组。各组成功率仅针对到达该次序的请款。</p>
+      <div id="report-cfpb"></div>
+      <p>后续请款按同一商户名、同一账户的前次失败来识别，可能包含计划付款。报告只有业务层汇总，无法据此识别 SDK 的网络重发。</p>
+      <a href="https://files.consumerfinance.gov/f/201604_cfpb_online-payday-loan-payments.pdf#page=14">查阅 CFPB 报告表 1 ↗</a>
+    </section>
+  </div>
+</section>
 <section class="section" id="systems" aria-labelledby="systems-title">
   <div>
-    <div class="small">01.1　/　Cross-system replication</div>
+    <div class="small">01.2　/　Cross-system replication</div>
     <h2 id="systems-title">换个库，七项还够吗？</h2>
     <p>把同样的 46 段合法历史和 18 个回调交给四个开源项目。每种配置用独立存储做 828 次试验，共记录 <strong>4,968 次最终响应</strong>。</p>
     <p>在 Powertools 中，从按 ID 识别并校验内容切换到按整个请求识别，最少回调数从 7 变为 11。若只认 ID、不检查内容，即使用完 18 个回调，根据处理来源和结果码也只能区分 111 对。</p>
@@ -171,7 +278,7 @@
 </section>
 <section class="section" id="records" aria-labelledby="records-title">
   <div>
-    <div class="small">01.2　/　Field data</div>
+    <div class="small">01.3　/　Field data</div>
     <h2 id="records-title">时间戳能代替事件 ID 吗？</h2>
     <p>在 BPI 2019 的采购记录里，同一采购单行内若只用活动名识别事件，便会把 <strong>290,532 行</strong>与已有记录归到同一组。加上时间戳，多区分了 109,619 行。</p>
     <p>在 UCI 零售第二张表内，同一发票的多个商品行可能共用开票时间。给商品编号加上时间，仅多区分 <strong>7 行</strong>。两张零售表覆盖的时间有重叠，因此分开分析。</p>
@@ -201,9 +308,10 @@
   </div>
 </section>
 <section class="section" id="identification" aria-labelledby="probe-title">
-  <div><div class="small">01.3　/　Identifiability</div><h2 id="probe-title">为什么至少要七项？</h2>
+  <div><div class="small">01.4　/　Identifiability</div><h2 id="probe-title">为什么至少要七项？</h2>
   <p>三种事件 ID、两种付款金额产生 46 种提交历史。按订单与付款状态分成六组后，仍有 216 对历史需要鉴别。</p>
   <p>保留四种结果，遍历回调子集，最好的六项仍留下两对。七项第一次实现全区分，共有 72 种最优选法。</p>
+  <p id="retry-plan"></p>
   <p>每次选出能区分最多新历史对的回调，遇到并列时尝试所有选法。这种贪心策略在三项预算下只能区分 190 对，穷举可达 192 对。到七项时，贪心的所有路径都达到最优。</p></div>
   <div class="card">
     <h3>不同预算下，最多能区分多少对？</h3>
@@ -220,7 +328,7 @@
   </div>
 </section>
 <section class="section" aria-labelledby="fault-title">
-  <div><div class="small">01.4　/　Fault injection</div><h2 id="fault-title">一次恢复，藏住了退款故障</h2>
+  <div><div class="small">01.5　/　Fault injection</div><h2 id="fault-title">一次恢复，藏住了退款故障</h2>
   <p>模拟器与独立规约在 137,560 条序列上没有观察到差异。为检验测试是否足够敏感，我们另行注入八种故障，每次只改变一种行为。</p>
   <p>切换故障类型，可以看到每个故障的最短反例。选择“恢复后遗失退款”，前三步都吻合，第四步才暴露问题。</p></div>
   <div class="card">
@@ -235,7 +343,7 @@
   </div>
 </section>
 <section class="section" aria-labelledby="sqlite-title">
-  <div><div class="small">01.5　/　SQLite</div><h2 id="sqlite-title">两次成功，能排出先后吗？</h2>
+  <div><div class="small">01.6　/　SQLite</div><h2 id="sqlite-title">两次成功，能排出先后吗？</h2>
   <p>两个写入者竞争同一订单。枚举两种串行顺序，检查双方收到的应答和最终日志能否同时成立。只看最后一行记录会遗漏已经返回给另一方的错误应答。</p>
   <p>拆分读写的对照组有意让双方先读到同一旧版本。这个调度能暴露问题，不能用来估计线上故障率。</p></div>
   <div class="card">
@@ -248,7 +356,7 @@
   </div>
 </section>
 <section class="section" id="method" aria-labelledby="method-title">
-  <div><div class="small">01.6　/　Replication</div><h2 id="method-title">相关工作与复现</h2>
+  <div><div class="small">01.7　/　Replication</div><h2 id="method-title">相关工作与复现</h2>
     <p><a href="https://doi.org/10.1109/TSE.2025.3604472">Türker 等（2025）</a>研究如何降低状态辨识中的重置与转移成本。这里每次只发一条回调，且先还原历史副本。七项可能需要七次还原，预算未计入重建成本。</p>
     <p><a href="https://doi.org/10.1145/2815400.2815416">Lee 等（2015）</a>的 RIFL 通过持久化完成记录让重试取回旧结果。这里四个库的内存配置也会返回原回执，模拟器则给出当前快照。单凭回执相同无法推断崩溃后还能恢复。</p>
     <p><a href="https://doi.org/10.1016/j.is.2016.07.011">Suriadi 等（2017）</a>归纳了事件日志中的质量问题。上面的采购和零售分析只统计选定字段会合并多少行，未将这些行标为错误。</p>
@@ -263,7 +371,10 @@ python3 -m unittest discover
 python3 observability.py --check
 python3 -m verification --check
 python3 -m durable.experiment --check
-python3 -m evidence.probes --check</pre>
+python3 -m evidence.probes --check
+python3 -m payments.audit
+python3 -m retry.ambiguity --check
+python3 -m retry.plans --check</pre>
     <p>完整复跑外部库需要额外安装锁定的 Python 与 Node.js 依赖。原始公开记录需从数据源下载并校验后单独运行。</p>
     <div class="row"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/external#reproduce">外部库复现 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/evidence#field-audit-of-candidate-event-keys">公开数据复算 ↗</a></div>
     <div class="row"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/results">原始结果 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/verification">验证规约 ↗</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow/tree/main/durable">事务实验 ↗</a></div>
