@@ -102,6 +102,8 @@ async function exercise(browser,width) {
   assert.match(await value("inspect"),/R10/);
   await page.locator("details").evaluateAll(nodes => nodes.forEach(d => d.open=true));
   await fits();
+  await click("transfer-low");
+  assert.equal(await value("field-score"),"7");
   await click("transfer-example");
   assert.equal(await value("field-score"),"8");
   await page.selectOption("#field-oracle","exception_bit");
