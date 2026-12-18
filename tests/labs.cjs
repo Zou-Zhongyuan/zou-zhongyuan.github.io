@@ -19,6 +19,7 @@ async function exercise(browser,width) {
   };
 
   await go("labs/checkout/index.html");
+  await page.locator("#probes button").first().waitFor();
   assert.equal(await value("separated"),"214");
   assert.equal(await page.locator("#pairs rect").count(),216);
   await click("optimal");
@@ -45,6 +46,8 @@ async function exercise(browser,width) {
   await fits();
 
   await page.locator('nav a[href*="boundary"]').click();
+  // The heading is static. Wait for the deferred script to build the matrix.
+  await page.locator("#matrix button").first().waitFor();
   assert.equal(await value("score"),"26");
   assert.equal(await page.locator("#matrix button").count(),29);
   assert.match(await value("tail"),/244 种/);
