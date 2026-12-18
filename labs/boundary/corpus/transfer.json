@@ -1,0 +1,302 @@
+{
+  "candidates_per_fold": 166650,
+  "fixed": {
+    "export_best": [
+      1,
+      50,
+      51
+    ],
+    "export_upper": [
+      49,
+      50,
+      51
+    ],
+    "low": [
+      0,
+      1,
+      2
+    ]
+  },
+  "folds": [
+    {
+      "lex_first": [
+        1,
+        2,
+        91
+      ],
+      "optima_test_histogram": {
+        "1": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 1,
+        "ties_mean": 1.0,
+        "ties_min": 1
+      },
+      "project": "PokemonGoF/PokemonGo-Bot",
+      "test_hits": {
+        "export_best": 1,
+        "export_upper": 0,
+        "lex_first": 1,
+        "low": 1,
+        "parent_window": 1
+      },
+      "test_records": [
+        45135
+      ],
+      "train_best_hits": 7,
+      "train_optima": 5,
+      "train_pairs": 8
+    },
+    {
+      "lex_first": [
+        1,
+        2,
+        91
+      ],
+      "optima_test_histogram": {
+        "1": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 1,
+        "ties_mean": 1.0,
+        "ties_min": 1
+      },
+      "project": "buildbot/buildbot",
+      "test_hits": {
+        "export_best": 1,
+        "export_upper": 0,
+        "lex_first": 1,
+        "low": 1,
+        "parent_window": 1
+      },
+      "test_records": [
+        39931
+      ],
+      "train_best_hits": 7,
+      "train_optima": 5,
+      "train_pairs": 8
+    },
+    {
+      "lex_first": [
+        1,
+        2,
+        91
+      ],
+      "optima_test_histogram": {
+        "1": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 1,
+        "ties_mean": 1.0,
+        "ties_min": 1
+      },
+      "project": "encode/django-rest-framework",
+      "test_hits": {
+        "export_best": 1,
+        "export_upper": 0,
+        "lex_first": 1,
+        "low": 1,
+        "parent_window": 1
+      },
+      "test_records": [
+        38782
+      ],
+      "train_best_hits": 7,
+      "train_optima": 5,
+      "train_pairs": 8
+    },
+    {
+      "lex_first": [
+        1,
+        2,
+        91
+      ],
+      "optima_test_histogram": {
+        "2": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 2,
+        "ties_mean": 2.0,
+        "ties_min": 2
+      },
+      "project": "evhub/coconut",
+      "test_hits": {
+        "export_best": 2,
+        "export_upper": 0,
+        "lex_first": 2,
+        "low": 2,
+        "parent_window": 2
+      },
+      "test_records": [
+        9652,
+        41949
+      ],
+      "train_best_hits": 6,
+      "train_optima": 5,
+      "train_pairs": 7
+    },
+    {
+      "lex_first": [
+        0,
+        1,
+        91
+      ],
+      "optima_test_histogram": {
+        "0": 480,
+        "1": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 1,
+        "ties_mean": 0.01030928,
+        "ties_min": 0
+      },
+      "project": "python/mypy",
+      "test_hits": {
+        "export_best": 0,
+        "export_upper": 0,
+        "lex_first": 0,
+        "low": 1,
+        "parent_window": 1
+      },
+      "test_records": [
+        30754
+      ],
+      "train_best_hits": 7,
+      "train_optima": 485,
+      "train_pairs": 8
+    },
+    {
+      "lex_first": [
+        1,
+        2,
+        91
+      ],
+      "optima_test_histogram": {
+        "0": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 0,
+        "ties_mean": 0.0,
+        "ties_min": 0
+      },
+      "project": "readthedocs/readthedocs.org",
+      "test_hits": {
+        "export_best": 0,
+        "export_upper": 0,
+        "lex_first": 0,
+        "low": 0,
+        "parent_window": 0
+      },
+      "test_records": [
+        64687
+      ],
+      "train_best_hits": 8,
+      "train_optima": 5,
+      "train_pairs": 8
+    },
+    {
+      "lex_first": [
+        0,
+        1,
+        2
+      ],
+      "optima_test_histogram": {
+        "0": 94,
+        "1": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 1,
+        "ties_mean": 0.05050505,
+        "ties_min": 0
+      },
+      "project": "sphinx-doc/sphinx",
+      "test_hits": {
+        "export_best": 0,
+        "export_upper": 0,
+        "lex_first": 0,
+        "low": 0,
+        "parent_window": 1
+      },
+      "test_records": [
+        24133
+      ],
+      "train_best_hits": 7,
+      "train_optima": 99,
+      "train_pairs": 8
+    },
+    {
+      "lex_first": [
+        1,
+        2,
+        91
+      ],
+      "optima_test_histogram": {
+        "1": 5
+      },
+      "optima_test_hits": {
+        "ties_max": 1,
+        "ties_mean": 1.0,
+        "ties_min": 1
+      },
+      "project": "zulip/zulip",
+      "test_hits": {
+        "export_best": 1,
+        "export_upper": 0,
+        "lex_first": 1,
+        "low": 1,
+        "parent_window": 1
+      },
+      "test_records": [
+        49187
+      ],
+      "train_best_hits": 7,
+      "train_optima": 5,
+      "train_pairs": 8
+    }
+  ],
+  "paired_probes_per_policy": 27,
+  "pairs": 9,
+  "projects": 8,
+  "summary": {
+    "export_best": {
+      "hits": 6,
+      "pair_rate": 0.66666667,
+      "project_rate": 0.625
+    },
+    "export_upper": {
+      "hits": 0,
+      "pair_rate": 0.0,
+      "project_rate": 0.0
+    },
+    "lex_first": {
+      "hits": 6,
+      "pair_rate": 0.66666667,
+      "project_rate": 0.625
+    },
+    "low": {
+      "hits": 7,
+      "pair_rate": 0.77777778,
+      "project_rate": 0.75
+    },
+    "parent_window": {
+      "hits": 8,
+      "pair_rate": 0.88888889,
+      "project_rate": 0.875
+    },
+    "ties_max": {
+      "hits": 8,
+      "pair_rate": 0.88888889,
+      "project_rate": 0.875
+    },
+    "ties_mean": {
+      "hits": 6.06081433,
+      "pair_rate": 0.67342381,
+      "project_rate": 0.63260179
+    },
+    "ties_min": {
+      "hits": 6,
+      "pair_rate": 0.66666667,
+      "project_rate": 0.625
+    }
+  }
+}

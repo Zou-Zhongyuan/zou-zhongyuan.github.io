@@ -125,6 +125,7 @@ function render() {
     score === mutants.length ? "这组输入覆盖了所有纳入的变异。范围之外的错误仍可能逃过检查。" :
     "随机选取的期望为 " + baseline.expected.toFixed(2) + " 类。试着点选一格橙色变异，补入能检出它的输入。";
   histogram(score, baseline);
+  renderField(values);
 }
 function row(values) {
   const tr = document.createElement("tr");
@@ -138,4 +139,133 @@ for (const id of ["L6","L5","U1","U7"]) {
 for (const s of sensitivity) {
   $("sensitivity").append(row([s.limit,"0 – " + s.domain_max,s.upper + " / " + s.classes,s.random3.toFixed(2)]));
 }
+
+// The fixture comparison and the export function have separate observables.
+// They share the selected integers, never the interpretation of a return value.
+const field = BOUNDARY_FIELD;
+const commonCases = field.cases.filter(c => c.domain[0] === 0 && c.domain[1] === 100);
+const fieldPresets = [
+  [$("transfer-reset"), choices.upper],
+  [$("transfer-best"), choices.best],
+  [$("transfer-example"), field.triples.examples[0]]
+];
+const fieldNames = {
+  9652: "Coconut · 简写", 24133: "Sphinx", 30754: "mypy", 38782: "Django REST",
+  39931: "Buildbot", 41949: "Coconut · 括号", 45135: "Pokémon Go Bot",
+  49187: "Zulip", 64687: "Read the Docs"
+};
+const planNames = {
+  pre:"改前阈值", pre_neighbors:"改前阈值与邻点", pre_window:"改前三点平移",
+  post:"改后阈值", post_neighbors:"改后阈值与邻点", post_window:"改后三点平移"
+};
+
+function randomHit(size, distinguishing) {
+  // Probability of at least one witness in a uniform subset without replacement.
+  let miss = 1;
+  for (let i=0; i<size && miss>0; i++) miss *= (101 - distinguishing - i) / (101 - i);
+  return 1 - miss;
+}
+
+function renderField(values) {
+  const oracle = $("field-oracle").value;
+  for (const [button, inputs] of fieldPresets) {
+    button.setAttribute("aria-pressed", String(inputs.join() === values.join()));
+  }
+  let score = 0, expectation = 0, full = 0;
+  const table = commonCases.map(c => {
+    const witnesses = c.differences[oracle];
+    const hit = witnesses.some(n => selected.has(n));
+    if (hit) score++;
+    if (c.differences.observed.some(n => selected.has(n))) full++;
+    expectation += randomHit(values.length, witnesses.length);
+    const status = hit ? "已区分" : witnesses.length ? "未区分" : "全域相同";
+    const tr = row(["", "", status]);
+    const link = document.createElement("a");
+    link.textContent = fieldNames[c.record];
+    link.href = c.commit_url;
+    link.title = c.project + " · " + c.function + " · 查看原提交";
+    const threshold = document.createElement("span");
+    threshold.className = "threshold";
+    threshold.textContent = c.thresholds.join(" → ");
+    tr.cells[0].append(link,threshold);
+    if (!witnesses.length) tr.cells[1].textContent = "—";
+    witnesses.forEach((n,i) => {
+      if (i) tr.cells[1].append(", ");
+      const value = document.createElement(selected.has(n) ? "strong" : "span");
+      value.textContent = n;
+      tr.cells[1].append(value);
+    });
+    tr.cells[2].className = hit ? "yes" : witnesses.length ? "no" : "na";
+    return tr;
+  });
+  $("field-rows").replaceChildren(...table);
+  $("field-score").textContent = score;
+  $("field-preview").textContent = "同一组输入能区分 " + full + " / 9 对历史函数的行为 →";
+  $("field-label").textContent = oracle === "guard_alone" ? "真假不同的条件对" :
+    oracle === "exception_bit" ? "异常状态不同的函数对" : "行为可区分的函数对";
+  const inputs = values.length > 8 ? values.slice(0,6).join(", ") + " … 共 " + values.length + " 个" :
+    values.join(", ") || "空集";
+  $("field-inputs").textContent = "n ∈ " + (values.length ? "{ " + inputs + " }" : "∅");
+  $("field-caption").textContent = {
+    observed:"蓝色粗体表示当前选中的差异长度。点击项目名查看上游提交。Coconut 的两次变更分别计数。",
+    exception_bit:"只区分正常返回与抛出异常。如果两个版本都抛出异常，即使异常类型不同也视为相同。",
+    guard_alone:"直接计算修改前后条件的真假，不考虑程序是否执行到这里。即使条件有差异，函数也可能给出相同结果。"
+  }[oracle];
+  $("field-baseline").textContent = "从 0 至 100 均匀、不放回地取 " + values.length +
+    " 个整数，期望能区分 " + expectation.toFixed(2) + " 对。" +
+    (oracle === "observed" && values.length === 3 ?
+      "全部 " + format(field.triples.total) + " 组三点中，只有 " + field.triples.best_count +
+      " 组能区分 " + field.triples.best + " 对。这是看过结果后得到的上限。" : "");
+  const plans = [row(["当前输入",values.length * commonCases.length,score])];
+  for (const [key, name] of Object.entries(planNames)) {
+    const plan = field.strategies[key];
+    plans.push(row([name,plan.budget,plan.hits[oracle]]));
+  }
+  $("field-plans").replaceChildren(...plans);
+}
+$("field-oracle").onchange = () => renderField([...selected].sort((a,b)=>a-b));
+for (const [button, inputs] of fieldPresets) button.onclick = () => choose(inputs);
+$("field-extent").textContent = field.all.projects + " 个项目共 " + field.all.pairs + " 对函数，" +
+  format(field.all.paired_inputs) + " 个配对输入，共运行 " + format(2*field.all.paired_inputs) +
+  " 次。按各自的测试范围，有 " + field.all.distinguishable.observed + " 对表现出行为差异。" +
+  "只看是否抛出异常，就只剩 " + field.all.distinguishable.exception_bit + " 对。";
+
+function javaOverview({development,development_edits,transfer,preferred,paired,alternative,resamples}) {
+  const labels = {right_center:"相等与大于", left_center:"小于与相等", flanks:"小于与大于"};
+  const pct = x => (100*x).toFixed(1);
+  $("java-scope").textContent = "从 ManySStuBs4J 中选取 " + development +
+    " 个项目的 " + development_edits + " 处改动作为开发集，按项目平均区分率选出「" +
+    labels[preferred] + "」。再用另外 " +
+    transfer.projects + " 个项目的 " + format(transfer.n) + " 处比较符修改检验。";
+  $("java-caption").textContent = "条长表示各项目区分率的等权平均。括号里是 " +
+    format(transfer.n) + " 处修改中能区分的数量。";
+  $("java-interval").textContent = "以项目为单位成对重采样 " + format(resamples) +
+    " 次，计算两种策略平均区分率之差的 95% 自助法区间。";
+  for (const key of ["flanks",preferred,preferred === "right_center" ? "left_center" : "right_center"]) {
+    const result = transfer.probes[key];
+    const bar = document.createElement("div");
+    bar.className = "java-entry" + (key === preferred ? " preferred" : "");
+    const title = document.createElement("b");
+    title.textContent = labels[key];
+    if (key === preferred) {
+      const tag = document.createElement("small");
+      tag.textContent = "开发集选定";
+      title.append(tag);
+    }
+    const text = document.createElement("span");
+    text.textContent = pct(result.macro) + "%（" + format(result.detected) + "）";
+    const track = document.createElement("div");
+    const fill = document.createElement("i");
+    fill.style.width = result.macro * 100 + "%";
+    track.append(fill);
+    bar.append(title,text,track);
+    $("java-bars").append(bar);
+  }
+  const interval = data => data.bootstrap95.map(pct).join(" 至 ") + " 个百分点";
+  $("java-delta").textContent = "相比只测两侧，开发集选定的组合提高 " + pct(paired.difference) +
+    " 个百分点，区间为 " + interval(paired) + "。";
+  $("java-alternative").textContent = "相对另一个包含相等点的组合，差值为 " + pct(alternative.difference) +
+    " 个百分点，区间为 " + interval(alternative) + "。区间跨过零，数据不足以判定应该固定选哪一侧。";
+}
+javaOverview(field.java);
 render();
