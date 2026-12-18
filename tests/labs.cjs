@@ -45,6 +45,16 @@ async function exercise(browser,width) {
   await page.locator("details").evaluateAll(nodes => nodes.forEach(d => d.open=true));
   await fits();
 
+  assert.equal(await value("retry-count"),"126");
+  assert.equal(await value("retry-posts"),"67");
+  assert.equal(await value("retry-gap"),"10 / 84");
+  await page.selectOption("#retry-sdk","square");
+  assert.equal(await value("retry-posts"),"59");
+  assert.equal(await value("retry-gap"),"13 / 69");
+  await page.selectOption("#retry-view","with_policy");
+  assert.equal(await value("retry-gap"),"5 / 69");
+  assert.deepEqual(await page.locator("#retry-rows tr").evaluateAll(rs=>rs.map(r=>r.dataset.effects)),["0","1","3"]);
+  assert.match(await value("report-gc"), /3.54%/);
   const profile = (id, attr) => page.locator('#system-results tr[data-profile="' + id + '"]').getAttribute("data-" + attr);
   assert.equal(await profile("aws_key","max"), "111");
   await page.selectOption("#system-view","receipt");
@@ -111,6 +121,17 @@ async function exercise(browser,width) {
   await page.selectOption("#field-oracle","guard_alone");
   assert.equal(await value("field-score"),"9");
   await fits();
+  for (const [id,count,fail,probe] of [
+    ["Jackson","1,239","0 → 0","2"],["DRF","733","3 → 2","1"],
+    ["Sphinx","591","1 → 1","91、92、93、94、95"],["Joda","4,157","21 → 0","6、7"],
+    ["GCViewer","57","1 → 0","0"]
+  ]) {
+    await page.selectOption("#native-select",id);
+    assert.equal(await value("native-ran"),count);
+    assert.equal(await value("native-fails"),fail);
+    assert.ok((await value("native-input")).includes(probe));
+    await fits();
+  }
   await go("projects.html");
   await page.fill("#project-search","49 50 51");
   assert.equal(await page.locator("article:visible").count(),1);

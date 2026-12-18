@@ -31,18 +31,22 @@ jobs:
           python -B labs/boundary/corpus/java.py --check
           python -B labs/boundary/corpus/weights.py --check
           python -B labs/boundary/corpus/transfer.py --check
+          python -B labs/boundary/projects/python/check.py
+          python -B labs/boundary/projects/java/verify.py
           python -B labs/boundary/sync.py --check
       - name: Read the pinned checkout results
         uses: actions/checkout@v7
         with:
           repository: Zou-Zhongyuan/campus-checkout-workflow
-          ref: 3a8862bc19ea52f6f904fa62bd3dc3e5d22b5ea6
+          ref: 685b1a4ffa55bc9e4db35869daa837a318949781
           path: checkout-data
           persist-credentials: false
           sparse-checkout: |
             results
             evidence
             external
+            payments
+            retry
       - run: python labs/bundle.py --check --checkout checkout-data
       - run: python labs/checkout/sync.py --check --checkout checkout-data
       - name: Check both interactive studies on desktop and mobile layouts

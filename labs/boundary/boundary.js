@@ -270,3 +270,30 @@ function javaOverview({development,development_edits,transfer,preferred,paired,a
 }
 javaOverview(field.java);
 render();
+
+// These inputs are additional witnesses outside the upstream suite counts.
+const nativeNotes = {
+  Jackson: ["查询参数注解，索引", "ArrayIndexOutOfBoundsException", "null",
+    "沿用原构建配置对 failing 目录的排除。历史快照依赖已不可用，两版都换为相应的正式版。"],
+  DRF: ["表单中同一字段的值数量", "[]", "['a']",
+    "上游的单值列表回归测试由失败变为通过。另两项失败涉及旧版 Markdown 和解释器报错文本。"],
+  Sphinx: ["单行字节数", "行过长警告", "无警告",
+    "单独运行旧版检查脚本，核验的是规则改变。每版有一项 namedtuple 断言失败，报告 16 次跳过，含一次模块初始化。"],
+  GCViewer: ["相邻事件的时间差", "1 个间隔，均值 2", "2 个间隔，均值 1",
+    "两个事件时间相同时，新版把零间隔计入分母。总间隔仍为 2。"],
+  Joda: ["时区数据行宽度", "null", "EST",
+    "5 列时两版结果相同。5、6 列由服务提供器构造，7 列来自原生 JDK。4,157 次执行包含一个重复标识。"]
+};
+function showNativeResults() {
+  const name = $("native-select").value;
+  const source = BOUNDARY_FIELD.projects[name];
+  const [quantity,oldResult,newResult,notes] = nativeNotes[name];
+  $("native-ran").textContent = format(source.ran);
+  $("native-fails").textContent = source.fails.join(" → ");
+  $("native-input").textContent = quantity + "为 " + source.diff.join("、") + " 时";
+  $("native-left").textContent = oldResult;
+  $("native-right").textContent = newResult;
+  $("native-scope").textContent = notes;
+}
+$("native-select").addEventListener("change",showNativeResults);
+showNativeResults();

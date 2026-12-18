@@ -6,6 +6,12 @@ For a batch export limit of 50, the three upper probes detect **26 of 29 distinc
 
 [![Detected classes for three sets of inputs, with full and permission-only assertions](scores.svg)](https://zou-zhongyuan.github.io/labs/boundary/)
 
+## What changes in a complete project?
+
+We ran the configured native unit-test suites on **two revisions each of five projects**, then compared additional inputs in the same project contexts. The native Jackson suite passed 1,239 executions on both revisions. On a two-argument constructor, querying annotations at index 2 nevertheless changed from an exception to null. Breakpoints confirmed the edited line executed. In Django REST framework, one relevant test improved while two unrelated failures persisted. The comparison keeps unsuccessful builds and incomplete runs visible.
+
+[All seven attempted cases and their scope](projects/) · [Python source and adapters](projects/python/) · [Java toolchain and debugger records](projects/java/)
+
 ## Does the optimum transfer?
 
 [Historical executions](field/) · [Cross-project selection](corpus/TRANSFER.md) · [Java operator study](corpus/) · [Related work](RELATED_WORK.md)

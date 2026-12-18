@@ -21,6 +21,52 @@ def observation(row, mode):
     raise ValueError(mode)
 
 
+def retry_data(root):
+    """Join the loopback delivery logs to the matched ambiguity analysis."""
+    payments = json.loads((root / "payments/results.json").read_bytes())
+    rows = payments["rows"]
+    ambiguity = json.loads((root / "retry/ambiguity.json").read_bytes())
+    reports = json.loads((root / "retry/reports.json").read_bytes())
+    clients = {}
+    for sdk, package in (("stripe", "stripe"), ("square", "squareup")):
+        episodes = [r for r in rows if r["design"][1] == sdk]
+        group = [r for r in episodes if r["design"][2] == 2 and r["design"][4] == "stable"]
+        metrics = ambiguity[sdk]
+        if len(group) != metrics["total"]:
+            raise ValueError("Inconsistent SDK sample")
+        cases = {(r["design"][3], r["design"][5]): r for r in group}
+        examples = []
+        records = {(r["schedule"], r["policy"]): r for r in metrics["persistent_503"]}
+        for key in (("503_before_all", "remember"), ("503_after_all", "remember"),
+                    ("503_after_all", "ignore")):
+            record, row = records[key], cases[key]
+            steps = row["posts"]
+            if (record["responses"] != [503, 503, 503]
+                    or record["responses"] != [p["response"] for p in steps]
+                    or record["effects"] != steps[-1]["effects"]):
+                raise ValueError("SDK transcript does not match the ambiguity analysis")
+            examples.append([p["effects"] for p in steps])
+        clients[sdk] = {
+            "version": payments["versions"][package],
+            "posts": sum(len(r["posts"]) for r in episodes),
+            "steps": examples,
+            "total": metrics["total"],
+            "pairs": metrics["different_effect_pairs"],
+            "lost": {key: value["different_effect_pairs_lost"] for key, value in metrics["views"].items()},
+            "traces": {case: [p["response"] for p in cases[case, "remember"]["posts"]]
+                       for case in ("400", "409", "429", "drop_after", "503_after")},
+        }
+    return {
+        "clients": clients,
+        "episodes": len(rows),
+        "calls": sum(len(r["calls"]) for r in rows),
+        "posts": sum(c["posts"] for c in clients.values()),
+        "gocardless": {k: [r["zero_retry_pct"], r["max_one_pct"]]
+                       for k, r in reports["gocardless_first_pair"].items()},
+        "cfpb": [r["success_pct"] for r in reports["cfpb_request_outcomes"]],
+    }
+
+
 def compact(root):
     report = json.loads((root / "external/results.json").read_bytes())
     graph = (root / "results/histories.json").read_bytes()
@@ -62,7 +108,15 @@ def compact(root):
                "seven": data["curve"][7]}
         for mode, data in budget.items() if mode != "pairs"
     }
-    return {"profiles": profiles, "signatures": signatures, "records": records, "curves": curves}
+    plans = json.loads((root / "retry/plans.json").read_bytes())
+    adaptive = {}
+    for key in ("aws_validated", "aws_default"):
+        groups = plans[key].values()
+        if not all(g["observable_classes"] == g["histories"] for g in groups):
+            raise ValueError("Incomplete history identification")
+        adaptive[key] = max(g["adaptive"] for g in groups)
+    return {"profiles": profiles, "signatures": signatures, "records": records, "curves": curves,
+            "retries": retry_data(root), "adaptive": adaptive}
 
 
 if __name__ == "__main__":

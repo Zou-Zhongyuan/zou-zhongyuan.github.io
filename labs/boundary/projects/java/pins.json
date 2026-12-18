@@ -1,0 +1,128 @@
+{
+  "tools": {
+    "Darwin-arm64.tgz": {
+      "url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-macosx_aarch64.tar.gz",
+      "sha256": "792935f732653f5c4fd4cdc68e3ade65cb1fa1fda6b6769fc5dd8098b330b298",
+      "metadata": "https://api.azul.com/metadata/v1/zulu/packages/c0f6e361-0067-49ca-b737-6b682a477f4a"
+    },
+    "Linux-x86_64.tgz": {
+      "url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jdk8.0.514-linux_x64.tar.gz",
+      "sha256": "16a4c55c3061ee41e94edb109f5aea1c55a2952d37e25e215d478b8347350860",
+      "metadata": "https://api.azul.com/metadata/v1/zulu/packages/ae652817-717d-4943-afdc-c7dc332553a0"
+    },
+    "mvn.tgz": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.9/apache-maven-3.9.9-bin.tar.gz",
+      "sha256": "7a9cdf674fc1703d6382f5f330b3d110ea1b512b51f1652846d9e4e8a588d766"
+    },
+    "ant-1.10.15.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/ant/ant/1.10.15/ant-1.10.15.jar",
+      "sha256": "763acda4a69588c9ea8817a952851ff0c2fc4bffa1d081c2565dc407f29d5794"
+    },
+    "ant-launcher-1.10.15.jar": {
+      "url": "https://repo.maven.apache.org/maven2/org/apache/ant/ant-launcher/1.10.15/ant-launcher-1.10.15.jar",
+      "sha256": "5c8551990307a032336d98ddaed549a39a689f07d4d4c6b950601bf22b3d6a1b"
+    },
+    "junit-3.7.jar": {
+      "url": "https://repo.maven.apache.org/maven2/junit/junit/3.7/junit-3.7.jar",
+      "sha256": "170d31297cd401b6338679f393900421e64d38b542538b549f3f1a0f26bcd848"
+    }
+  },
+  "projects": {
+    "GCViewer": {
+      "project": "chewiebug/GCViewer",
+      "file": "src/main/java/com/tagtraum/perf/gcviewer/GCModel.java",
+      "sites": {
+        "34573": 324
+      },
+      "expressions": [
+        "event.getTimestamp() - lastPauseTimeStamp > 0",
+        "event.getTimestamp() - lastPauseTimeStamp >= 0"
+      ],
+      "parent": {
+        "commit": "5fe37e2d4159b853da0e047121d8e12aa67912de",
+        "url": "https://codeload.github.com/chewiebug/GCViewer/tar.gz/5fe37e2d4159b853da0e047121d8e12aa67912de",
+        "sha256": "16641ef6712d7c56ef348e9a8bc79979111cab899f8db74d38978259aead490e",
+        "source_sha256": "6710a43fd9199f2fa7ab6110bbf480d41370173fc1aee0eeed01bde86d126d44"
+      },
+      "change": {
+        "commit": "2e76a63b21e982ae2b0b19b96439a627ca430c29",
+        "url": "https://codeload.github.com/chewiebug/GCViewer/tar.gz/2e76a63b21e982ae2b0b19b96439a627ca430c29",
+        "sha256": "82a92e2572a63fa1f1c2c048e8c7dbc89d727e876f30d69639597abc48ff1b5c",
+        "source_sha256": "adc6d46b943e7db975c08792913023c336c9e05bb694c8dd96ddb247f01616e4"
+      }
+    },
+    "Joda": {
+      "project": "JodaOrg/joda-time",
+      "file": "src/main/java/org/joda/time/tz/DefaultNameProvider.java",
+      "sites": {
+        "6471": 73,
+        "6472": 81,
+        "6473": 135,
+        "6474": 143
+      },
+      "expressions": [
+        "strings.length == 5",
+        "strings.length >= 5"
+      ],
+      "parent": {
+        "commit": "871e6ba23464067597d0734fcf2708a503cff363",
+        "url": "https://codeload.github.com/JodaOrg/joda-time/tar.gz/871e6ba23464067597d0734fcf2708a503cff363",
+        "sha256": "2c00834bb73e4bb9dd21c237aecad8dea472f6f28ec837907c121237d383abaa",
+        "source_sha256": "7808ff2b0f9526206f25460480253677f7cbfda4d363665a3633e815f57b8ef4"
+      },
+      "change": {
+        "commit": "31ea144fd1fc493c2f2717d61b279c6caddae4db",
+        "url": "https://codeload.github.com/JodaOrg/joda-time/tar.gz/31ea144fd1fc493c2f2717d61b279c6caddae4db",
+        "sha256": "23893d13dab3419da20e600e845fec3a5e8568b590fa356b8a6f5585a13476c8",
+        "source_sha256": "355e10f6432b22598cddf3f6fdbdb0dc82517937a19e6e80d75d729a0b25e558"
+      }
+    },
+    "Jackson": {
+      "project": "FasterXML/jackson-databind",
+      "file": "src/main/java/com/fasterxml/jackson/databind/introspect/AnnotatedWithParams.java",
+      "sites": {
+        "1778": 110
+      },
+      "expressions": [
+        "index <= _paramAnnotations.length",
+        "index < _paramAnnotations.length"
+      ],
+      "parent": {
+        "commit": "6005b026f51b76f634409ea4df6250978d0447dd",
+        "url": "https://codeload.github.com/FasterXML/jackson-databind/tar.gz/6005b026f51b76f634409ea4df6250978d0447dd",
+        "sha256": "548e47b0ee5d638397f3338e9c193d27bf857978012849834fd0199d751947f8",
+        "source_sha256": "8c0fcf62e7b3fa33be4263a19178e5b4b8111cf3e6148d47ab967d114c3878f4"
+      },
+      "change": {
+        "commit": "f062a1447d41c3662bbc72986368563b6d305b30",
+        "url": "https://codeload.github.com/FasterXML/jackson-databind/tar.gz/f062a1447d41c3662bbc72986368563b6d305b30",
+        "sha256": "b145edb805e91f726490f2f538df10e3fc0cf41cb914e384e0c43537814b7f7c",
+        "source_sha256": "4f485a2fd2a27aa05aa1d09fbca54ba7e2bfccc8ce94b1371a997bd02b643bee"
+      }
+    },
+    "CommonsLang": {
+      "project": "apache/commons-lang",
+      "file": "src/java/org/apache/commons/lang/time/DurationFormatUtils.java",
+      "sites": {
+        "27607": 122
+      },
+      "expressions": [
+        "millis > 28 * DateUtils.MILLIS_PER_DAY",
+        "millis >= 28 * DateUtils.MILLIS_PER_DAY"
+      ],
+      "parent": {
+        "commit": "a1414f529c7a5d00fcf488c03ba04d4b243734c0",
+        "url": "https://codeload.github.com/apache/commons-lang/tar.gz/a1414f529c7a5d00fcf488c03ba04d4b243734c0",
+        "sha256": "d190178f4e5e3c3977beda0dab13d1b2b36a355459144fda4b9a3099548ca1f7",
+        "source_sha256": "2ddb9bbe4ed061374aace30e7098cadbc046650180a889f3f27a63cea3872774"
+      },
+      "change": {
+        "commit": "a453bf410b8ebf12ad8c009115e3e7dd94995e73",
+        "url": "https://codeload.github.com/apache/commons-lang/tar.gz/a453bf410b8ebf12ad8c009115e3e7dd94995e73",
+        "sha256": "b657ffd477d85052afdfc8352b24612d4cda20ac2e771dcc1a3d7a542311905d",
+        "source_sha256": "befa8be24830f85354d020f40758783fce18356a581384b5140b3c5876f1acba"
+      }
+    }
+  },
+  "central_sha256": "8abdc2dbdaab3dc9b80cfb7df2fcd47f2b5ec7d0cbeaa6c5b2715a1c775de043"
+}

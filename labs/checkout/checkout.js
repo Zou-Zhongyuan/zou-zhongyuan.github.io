@@ -227,3 +227,41 @@ renderSystems();
 renderControls();
 renderRecords();
 renderBudget();
+
+// Read measured deliveries offline. The browser never calls a payment endpoint.
+const retryData = RESEARCH.retries;
+const sdkNames = {stripe:"Stripe", square:"Square"};
+$("retry-count").textContent = retryData.posts;
+$("retry-size").textContent = `${retryData.episodes} 个独立场景 · ${retryData.calls} 次 SDK 调用`;
+for (const option of $("retry-sdk").options) {
+  option.textContent = sdkNames[option.value] + " " + retryData.clients[option.value].version;
+}
+function renderRetries() {
+  const sdk = $("retry-sdk").value;
+  const data = retryData.clients[sdk];
+  const mode = $("retry-view").value;
+  const trace = data.traces[$("retry-scenario").value];
+  $("retry-wire").textContent = sdkNames[sdk] + " · " + trace.map(step =>
+    step === "disconnect" ? "断连" : step).join(" → ");
+  $("retry-note").textContent = "首次投递后恢复正常，接收端保留幂等键。最多允许重试两次，" +
+    (trace.length > 1 ? "客户端自动重试了一次。" : "客户端未重试。");
+  $("retry-context").innerHTML = `${sdkNames[sdk]} 在全部场景中共送达 <b id="retry-posts">${data.posts}</b> 次 POST。表中每行是一次独立的 SDK 调用，重试上限为两次。`;
+  $("retry-rows").innerHTML = data.steps.map((steps, i) => {
+    const policy = ["处理前失败","记住幂等键","忽略幂等键"][i];
+    const cells = steps.map(n => `<td><span class="${n === 0 ? "skipped" : n > 1 ? "extra" : ""}">${n}</span></td>`).join("");
+    return `<tr data-effects="${steps.at(-1)}"><td>${policy}</td>${cells}<td>${steps.at(-1)}</td></tr>`;
+  }).join("");
+  $("retry-gap").textContent = data.lost[mode] + " / " + data.pairs;
+  $("retry-gap-note").textContent = `从 ${sdkNames[sdk]} 中选出 ${data.total} 个使用固定键、允许两次重试的单次调用场景。即使` +
+    ({terminal:"知道最终状态", deliveries:"知道每次投递内容和状态", with_policy:"知道接收端是否去重"})[mode] +
+    "，仍有不同记账次数对应同一组观察值。";
+}
+for (const field of ["retry-sdk", "retry-view", "retry-scenario"]) $(field).onchange = renderRetries;
+renderRetries();
+$("report-gc").innerHTML = [["GLOBAL","全球"],["ENTERPRISE","大型企业"]].map(([id, name]) =>
+  row([name, ...retryData.gocardless[id].map(n => n.toFixed(2) + "%")])).join("");
+$("report-cfpb").innerHTML = retryData.cfpb.map((n,i) =>
+  `<div><i style="height:${n * .7}px"></i><b>${n}%</b>第 ${i + 1} 次</div>`).join("");
+$("retry-plan").textContent = "如果先知道订单与付款标签，再根据上一次响应选择下一项回调，" +
+  `按处理来源和结果码辨识，Powertools 校验内容时最坏需要 ${RESEARCH.adaptive.aws_validated} 项，按整个请求识别时最坏需要 ${RESEARCH.adaptive.aws_default} 项。` +
+  "每一步都要从原始历史的独立副本开始。";
