@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="386" viewBox="0 0 1040 386" role="img" aria-labelledby="title desc">
+<title id="title">Input selection and assertion strength</title>
+<desc id="desc">Full assertions detect 26, 28 and 29 out of 29 classes. Permission-only assertions detect 9, 11 and 12 classes for the same respective suites.</desc>
+<rect width="1040" height="386" fill="#162650" rx="16"/>
+<g font-family="Helvetica,Arial,sans-serif" fill="white">
+<text x="42" y="44" font-size="15" font-weight="bold" fill="#a9c8ff" letter-spacing="2">BOUNDARY ATLAS   /   MUTATION TESTING</text>
+<text x="42" y="91" font-size="36" font-weight="bold" letter-spacing="-1">What does a test actually check?</text>
+<g font-size="16" fill="#cfdbfb">
+<rect x="43" y="123" width="14" height="14" fill="#a9c8ff"/><text x="68" y="136">Full result</text>
+<rect x="187" y="123" width="14" height="14" fill="#ffae78"/><text x="213" y="136">Permission only</text>
+<text x="988" y="136" text-anchor="end">Detected classes out of 29</text>
+</g>
+<g font-size="19" font-family="Menlo,monospace">
+<text x="42" y="196">49, 50, 51</text>
+<text x="42" y="263">1, 50, 51</text>
+<text x="42" y="330">0, 1, 50, 51</text>
+</g>
+<g stroke="#354978" stroke-width="12">
+<path d="M270 179H937M270 201H937M270 246H937M270 268H937M270 313H937M270 335H937"/>
+</g>
+<path stroke="#a9c8ff" stroke-width="12" d="M270 179H868M270 246H914M270 313H937"/>
+<path stroke="#ffae78" stroke-width="12" d="M270 201H477M270 268H523M270 335H546"/>
+<g font-size="17" font-weight="bold" fill="#a9c8ff"><text x="955" y="185">26</text><text x="955" y="252">28</text><text x="955" y="319">29</text></g>
+<g font-size="17" font-weight="bold" fill="#ffae78"><text x="955" y="207">9</text><text x="955" y="274">11</text><text x="955" y="341">12</text></g>
+</g></svg>

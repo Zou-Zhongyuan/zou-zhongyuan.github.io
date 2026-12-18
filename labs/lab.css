@@ -1,0 +1,121 @@
+/* Shared typesetting for the two companion studies. */
+:root {
+  --bg: #f7f7f2; --panel: #fff; --ink: #172724; --muted: #52635e; --line: #d8dfd9;
+  --accent: #00664e; --bright: #008667; --soft: #e3f3ec; --plot: #0c342d;
+  --lit: #85efbf; --pale: #bbd3cb; --empty: #33594f; --warn: #a93920; --amber: #ffae78;
+  --mono: "SFMono-Regular", Menlo, Consolas, monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+.boundary {
+  --accent: #304ac1; --bright: #4562e6; --soft: #e9eeff; --plot: #162650;
+  --lit: #a9c8ff; --pale: #c5d1ed; --empty: #364979;
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 var(--sans); -webkit-font-smoothing: antialiased }
+h1,h2,h3,p,figure,pre { margin: 0 }
+a { color: var(--accent); text-underline-offset: 4px; text-decoration-thickness: 1px }
+button,input,select { font: inherit; color: inherit; accent-color: var(--accent); min-width: 0 }
+button,select,summary { cursor: pointer }
+button,select,input { border: 1px solid #cbd4d1; padding: 8px 14px; border-radius: 6px; background: var(--panel); font-size: 14px; line-height: 1.55 }
+button:hover,select:hover { border-color: var(--bright); color: var(--accent); background: var(--soft) }
+button[aria-pressed="true"],.primary { background: var(--accent); color: #fff; border-color: var(--accent) }
+button[aria-pressed="true"]:hover,.primary:hover { background: var(--bright); border-color: var(--bright) }
+:focus-visible { outline: 3px solid #e07632; outline-offset: 3px }
+button:disabled { opacity: .5; cursor: default }
+code,pre,.mono,.small,table .value,.count { font-family: var(--mono); font-variant-numeric: tabular-nums }
+code { font-size: .91em; overflow-wrap: anywhere }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--plot); padding: 20px 24px; color: white; font-size: 13px; border-radius: 8px }
+.wrap { width: min(1140px,90vw); margin: 0 auto }
+nav,nav a,.row,footer,.key { display: flex; gap: 12px; align-items: center; flex-wrap: wrap }
+nav,footer,.spread { justify-content: space-between }
+nav { min-height: 74px; border-bottom: 1px solid var(--line); font-size: 14px }
+nav a { text-decoration: none; gap: 8px; color: var(--muted); font-weight: 550 }
+nav a:hover { color: var(--accent); text-decoration: underline }
+nav .home { color: var(--ink); font-size: 16px; font-weight: 650; letter-spacing: -.03em }
+nav .home svg { color: var(--accent); width: 28px; height: 28px }
+nav .row { gap: clamp(16px,3vw,36px) }
+nav [aria-current] { color: var(--accent); font-weight: 700 }
+header { padding: clamp(32px,4vw,56px) 0 34px; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 20px }
+.small { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 600; color: var(--accent) }
+h1 { font-weight: 650; font-size: clamp(42px,6.5vw,88px); line-height: 1.15; letter-spacing: -.045em; margin: 10px 0 14px }
+h1 span { color: var(--bright) }
+header p { font-size: clamp(15px,1.7vw,19px); font-weight: 480; color: var(--muted); line-height: 1.6; text-wrap: pretty }
+header a { font-size: 14px; white-space: nowrap; margin-bottom: 3px }
+.stage { border-radius: 14px; background: var(--panel); border: 1px solid var(--line); display: grid; grid-template-columns: minmax(0,1.4fr) minmax(340px,1fr); overflow: hidden; box-shadow: 0 8px 20px #17302a06 }
+.plot,.controls { min-width: 0; padding: clamp(20px,2.8vw,36px) }
+.plot { color: white; background: var(--plot); display: flex; flex-direction: column; justify-content: space-between; gap: 20px }
+.plot .small,.plot .muted { color: var(--pale) }
+.plot .num { font: 500 clamp(56px,6vw,84px)/1 var(--sans); letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+.num sub { vertical-align: baseline; font-size: .43em; letter-spacing: -.02em; color: var(--pale) }
+.plot .row { gap: 16px }
+.plot .score { display: flex; gap: 20px; align-items: end; flex-wrap: wrap }
+.plot .score p { font-size: 14px; margin-bottom: 4px; line-height: 1.55; color: var(--pale) }
+.key,.muted,figcaption { color: var(--muted); font-size: 14px; line-height: 1.75 }
+.key { gap: 16px; font-size: 12px; color: var(--pale) }
+.key i { display: inline-block; width: 9px; height: 9px; margin-right: 6px; background: var(--lit) }
+.key .miss,.miss { background: var(--amber) }
+.key .empty { background: var(--empty) }
+h2 { font-size: clamp(22px,2.6vw,31px); line-height: 1.4; letter-spacing: -.035em; margin-bottom: 12px; font-weight: 650; text-wrap: pretty }
+h3 { font-size: 17px; line-height: 1.5; font-weight: 610 }
+.controls h2 { font-size: 21px; margin: 0 0 4px }
+.controls .row { gap: 7px }
+.controls { display: flex; flex-direction: column; gap: 18px; justify-content: space-between }
+.controls button { padding: 7px 12px }
+.controls .small { font-size: 11px; letter-spacing: .075em }
+.controls h3,.controls label { font-size: 14px; font-weight: 550; margin-bottom: 5px }
+.controls .mute-btn { background: transparent; color: var(--accent); border-color: transparent; padding: 6px 0 }
+.controls .mute-btn:hover { text-decoration: underline }
+.hint { border-top: 1px solid var(--line); padding-top: 14px; font-size: 14px; line-height: 1.65 }
+.hint strong { color: var(--accent) }
+figcaption { margin: 13px 0 0 }
+.section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); gap: 6.5%; padding: 44px 0; border-top: 1px solid #bac7c2; margin-top: 30px; align-items: start }
+.section + .section { margin-top: 0 }
+.section .small { margin: 0 0 12px }
+.section p + p { margin-top: 12px }
+.section p { color: var(--muted); font-size: 15px; line-height: 1.9 }
+.section strong,.section b { color: var(--ink) }
+.card { border: 1px solid var(--line); background: var(--panel); padding: clamp(16px,2.5vw,28px); border-radius: 12px; min-width: 0 }
+.card .row { gap: 8px }
+.card p,.card .muted { font-size: 14px }
+.card > * + * { margin-top: 16px }
+table { border-collapse: collapse; text-align: left; width: 100%; font-size: 14px; line-height: 1.5; font-variant-numeric: tabular-nums }
+th,td { border-bottom: 1px solid var(--line); padding: 11px 6px; vertical-align: baseline }
+th { color: var(--muted); font-weight: 550; font-size: 13px }
+th:first-child,td:first-child { padding-left: 0 }
+tr:last-child td { border: 0 }
+.good { color: var(--accent); font-weight: 600 }
+.warn { color: var(--warn); font-weight: 600 }
+.highlight { background: var(--soft); padding: 14px 18px; border-radius: 6px; color: var(--accent); font-size: 14px; line-height: 1.8 }
+details { padding: 14px 0; border-top: 1px solid var(--line) }
+details summary { font-weight: 550; font-size: 15px; color: var(--accent) }
+details[open] summary { margin-bottom: 12px }
+footer { padding: 24px 0 50px; font-size: 14px; border-top: 1px solid var(--line) }
+@media (max-width: 880px) {
+  .wrap { width: min(92vw,710px) }
+  .section,.stage { grid-template-columns: minmax(0,1fr); gap: 0 }
+  .section { row-gap: 24px; padding: 32px 0 }
+  header { grid-template-columns: 1fr; gap: 14px; padding: 28px 0 24px }
+  h1 { font-size: clamp(38px,8vw,64px) }
+  .stage .controls,.stage .plot { padding: 24px }
+  .plot .score { gap: 14px }
+}
+@media (max-width: 580px) {
+  nav { padding: 16px 0; gap: 8px }
+  nav .row { width: 100%; justify-content: space-between; gap: 6px }
+  nav a { font-size: 13px }
+  .stage .controls,.stage .plot { padding: 18px 15px }
+  .plot .score p { font-size: 12px }
+  .controls button { font-size: 13px; padding: 8px 9px }
+  th,td { padding: 10px 4px; font-size: 12px }
+  .card select { width: 100% }
+  .small { font-size: 11px }
+  .section p { font-size: 14px }
+  footer { font-size: 13px }
+}
+@media print {
+  * { print-color-adjust: exact }
+  .wrap { width: 100% }
+  body { background: #fff }
+  nav,header a,footer { display: none }
+  .stage,.card,section { break-inside: avoid }
+}
