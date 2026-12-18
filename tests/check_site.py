@@ -37,7 +37,9 @@ class Page(HTMLParser):
 class SiteTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.pages = {name: Page(name) for name in ("index.html", "projects.html")}
+        cls.pages = {name: Page(name) for name in (
+            "index.html", "projects.html", "labs/checkout/index.html", "labs/boundary/index.html"
+        )}
 
     def test_unique_ids_and_control_targets(self):
         for name, page in self.pages.items():
@@ -52,12 +54,27 @@ class SiteTests(unittest.TestCase):
                 if link.netloc != urlsplit(SITE).netloc or link.scheme != "https":
                     continue
                 path = link.path.lstrip("/") or "index.html"
-                if "/" in path:  # independent GitHub Pages projects
+                if path.startswith("labs/"):
+                    if path.endswith("/"):
+                        path += "index.html"
+                    if path.endswith(".json"):
+                        self.assertTrue((ROOT / path).is_file(), path)
+                        continue
+                elif "/" in path:  # independent GitHub Pages projects
                     continue
                 with self.subTest(page=name, href=href):
                     self.assertIn(path, self.pages)
                     if link.fragment:
                         self.assertIn(link.fragment, self.pages[path].ids)
+
+    def test_studies_have_entry_points_and_old_anchors(self):
+        for name in ("index.html", "projects.html"):
+            for lab in ("checkout", "boundary"):
+                self.assertIn(f"labs/{lab}/index.html", self.pages[name].links)
+        home = self.pages["index.html"]
+        for anchor in ("article-payment-acceptance", "article-bva-49-50-51",
+                       "campus-checkout", "boundary-atlas"):
+            self.assertIn(anchor, home.ids)
 
     def test_downloads_match_on_both_pages(self):
         def archives(page):
@@ -88,7 +105,8 @@ class SiteTests(unittest.TestCase):
     def test_filters_and_public_repository_links(self):
         home = self.pages["index.html"]
         self.assertEqual(home.categories | {"all"}, home.filters)
-        for name, page in self.pages.items():
+        for name in ("index.html", "projects.html"):
+            page = self.pages[name]
             for repo in ("AirTrackpad", "Campus-Rush", "preCoach", "antigravity-toolkit",
                          "antigravity-doc-preview", "campus-checkout-workflow"):
                 with self.subTest(page=name, repo=repo):

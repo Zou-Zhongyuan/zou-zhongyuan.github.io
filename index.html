@@ -1370,7 +1370,8 @@
         </p>
         <div class="cta-row hero-stagger" style="--d: 0.28s">
           <a class="apple-btn apple-btn-primary" href="#ranklab">体验 RankLab 排序反转 ↓</a>
-          <a class="apple-btn apple-btn-glass" href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow" target="_blank" rel="noopener">Campus Checkout 源码 ↗</a>
+          <a class="apple-btn apple-btn-glass" href="labs/checkout/index.html">Campus Checkout 回调实验 →</a>
+          <a class="apple-btn apple-btn-glass" href="labs/boundary/index.html">49、50、51 边界实验 →</a>
           <a class="apple-btn apple-btn-glass" href="#article-rank-inversion">RankLab 案例研究 ↓</a>
         </div>
       </div>
@@ -1396,9 +1397,9 @@
         <p>tiktoken o200k_base 揭示 JSON 转义与 ChatML 框架对 800-token 裸证据上限的隐性超支。</p>
       </article>
       <article class="bento-card stat-tile span-7 reveal-item">
-        <span class="tile-kicker">5 项代码套件 · 首轮测试记录</span>
-        <div class="tile-figure num">71 / 71</div>
-        <p>覆盖 RankLab(8)、AgentMemoryLab(11)、ToolForge(16)、ForgePilot(20) 与公开仓库 Campus Checkout(16) 的防泄漏、CAS 审批与状态机断言，严格隔离未执行阶段。</p>
+        <span class="tile-kicker">Campus Checkout · 回调与恢复</span>
+        <div class="tile-figure num">137,560</div>
+        <p>对 19 种操作构成的全部一至四步序列，逐条比较实现与规约。注入八种故障后，只有 12 条序列能触发其中的退款恢复故障。<a href="labs/checkout/index.html#fault-title">查看最短反例 →</a></p>
       </article>
     </section>
 
@@ -1679,11 +1680,11 @@
 
       <search aria-label="按领域筛选工程卡片">
         <div class="filter-pills" id="proj-filters">
-          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">全部 (12)</button>
+          <button type="button" class="chip-btn" data-filter="all" aria-pressed="true">全部 (13)</button>
           <button type="button" class="chip-btn" data-filter="ranking" aria-pressed="false">推荐与检索</button>
           <button type="button" class="chip-btn" data-filter="agent" aria-pressed="false">智能体记忆与工具</button>
           <button type="button" class="chip-btn" data-filter="apps" aria-pressed="false">应用与游戏</button>
-          <button type="button" class="chip-btn" data-filter="systems" aria-pressed="false">确定性状态机</button>
+          <button type="button" class="chip-btn" data-filter="systems" aria-pressed="false">系统与软件测试</button>
           <button type="button" class="chip-btn" data-filter="research" aria-pressed="false">综述与前沿探针</button>
         </div>
       </search>
@@ -1713,20 +1714,43 @@
 
         <article class="bento-card project-tile reveal-item" id="campus-checkout" data-category="systems">
           <div class="proj-head">
-            <span class="proj-eyebrow">次推项目 · 公开源码仓库 · 正交状态机</span>
+            <span class="proj-eyebrow">实验 01 · 模型驱动测试</span>
             <h3>Campus Checkout</h3>
-            <p class="proj-tagline">订单履约与支付结算解耦、幂等吸收与乱序回调对账。</p>
+            <p class="proj-tagline">订单都已退款，同一条回调为什么一边重放、另一边报冲突？</p>
           </div>
           <div class="proj-stat">
-            <strong class="num">2 条状态线</strong>
-            <span>订单履约与支付结算分别记录</span>
+            <strong class="num">7 个回调</strong>
+            <span>在三种 ID、两档金额的模型中，区分全部 216 对同状态历史的最小数量。</span>
           </div>
           <div class="proj-foot">
+            <p class="proj-cta"><a href="labs/checkout/index.html">试选回调 →</a>　<a href="#article-payment-acceptance">设计笔记 ↓</a></p>
             <details class="apple-details">
-              <summary>技术机制与验证边界</summary>
+              <summary>方法、数据与源码</summary>
               <div class="details-content-inner">
-                <ul><li>源自校园外卖系统 UML 时序与通信设计，将 OrderStatus 与 PaymentStatus 正交建模，清晰处理付款前取消、商家缺货拒单与异步退款。</li><li>内置 event_id 幂等重放吸收与同 ID 异载荷冲突异常，支持先达拒单意图、后补付款确认的乱序收敛。</li><li>边界说明：独立仓库公开源码与完整测试套件，网关事件由内存流模拟。</li></ul>
-                <p class="proj-cta"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow" target="_blank" rel="noopener">访问 GitHub 公开仓库 ↗</a> &nbsp;·&nbsp; <a href="#article-payment-acceptance">状态机笔记 ↓</a></p>
+                <ul><li>穷举 18 个回调的子集。最好的六项仍有两对历史无法区分，七项首次实现全区分。</li><li>对照独立规约，检查四步以内的全部序列。另用 SQLite 双写竞争和进程强制退出，检验回调重送。</li><li>付款与退款均为本地模拟。</li></ul>
+                <p class="proj-cta"><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">Python 源码与证明 ↗</a></p>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <article class="bento-card project-tile reveal-item" id="boundary-atlas" data-category="systems">
+          <div class="proj-head">
+            <span class="proj-eyebrow">实验 02 · 边界值与变异测试</span>
+            <h3>Boundary Atlas</h3>
+            <p class="proj-tagline">上限是 50。只测 49、50、51，能发现多少种错误？</p>
+          </div>
+          <div class="proj-stat">
+            <strong class="num">26 / 29</strong>
+            <span>上界三点检出的变异类数。把 49 换成 1，同样的测试预算能再检出两类。</span>
+          </div>
+          <div class="proj-foot">
+            <p class="proj-cta"><a href="labs/boundary/index.html">更换测试输入 →</a>　<a href="#article-bva-49-50-51">边界笔记 ↓</a></p>
+            <details class="apple-details">
+              <summary>方法、数据与源码</summary>
+              <div class="details-content-inner">
+                <ul><li>将 31 个一阶变异按完整返回值合并为 29 类。比较全部 166,650 种三点组合与两种断言范围。</li><li>给出所列变异规则下的最小测试集证明，并构造一个让 49 再次不可省略的例子。</li></ul>
+                <p class="proj-cta"><a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">Python 源码与证明 ↗</a></p>
               </div>
             </details>
           </div>
@@ -1957,12 +1981,12 @@
           <strong>全候选与抽样候选为什么会让推荐模型排名反转？ →</strong>
         </a>
         <a href="#article-payment-acceptance">
-          <small>NOTE 02 · STATE MACHINE</small>
-          <strong>支付成功之后，订单为什么还要等商家接单？ →</strong>
+          <small>STUDY 02 · CAMPUS CHECKOUT</small>
+          <strong>两笔订单都已退款，为什么只有一笔能重放？ →</strong>
         </a>
         <a href="#article-bva-49-50-51">
-          <small>NOTE 03 · SOFTWARE QUALITY</small>
-          <strong>用 49、50、51 检查边界条件 →</strong>
+          <small>STUDY 03 · BOUNDARY ATLAS</small>
+          <strong>只测 49、50、51，会漏掉哪些错误？ →</strong>
         </a>
         <a href="https://zou-zhongyuan.github.io/preCoach/#blog" target="_blank" rel="noopener">
           <small>NOTE 04 · AGENT SKILL · PRECOACH</small>
@@ -2086,12 +2110,13 @@
         </article>
 
         <article class="bento-card essay-card" id="article-payment-acceptance" aria-labelledby="e2-title">
-          <span class="proj-eyebrow">Note 02 · State Machine Design</span>
-          <h3 id="e2-title">支付成功之后，订单为什么还要等商家接单？</h3>
-          <p class="essay-lead">顾客付款后商家仍可能因缺货拒单。把订单履约状态（OrderStatus）与资金结算状态（PaymentStatus）正交拆开，系统才能在正常备餐、付款前取消与异步退款之间保持无歧义流转。</p>
+          <span class="proj-eyebrow">Campus Checkout · 回调与恢复</span>
+          <h3 id="e2-title">两笔订单都已退款，为什么只有一笔能重放？</h3>
+          <p class="essay-lead">第一笔的事件顺序是 A 付款、B 拒单、C 退款。第二笔则是 A 付款、C 拒单、B 退款。两笔都显示“已拒单、已退款”。再送一次 B 拒单，第一笔识别出重复回调，第二笔发现 B 已用于退款，报 ID 冲突。</p>
+          <p>付款成功后还要等商家确认。如果商家缺货，订单会先进入已拒单，退款可以稍后完成。下表列出六种可达组合，取消、接单和拒单属于不同分支。</p>
           <div class="table-region" tabindex="0" role="region" aria-labelledby="c-flow">
             <table class="clean-table">
-              <caption id="c-flow">BCE 控制器下的双状态演进路径</caption>
+              <caption id="c-flow">订单和付款的六种可达组合</caption>
               <thead>
                 <tr><th scope="col">外部事件</th><th scope="col">订单状态</th><th scope="col">付款状态</th></tr>
               </thead>
@@ -2105,13 +2130,15 @@
               </tbody>
             </table>
           </div>
-          <p>示例按 <code>event_id</code> 检查事件类型和内容。先到的拒单事件会被拒绝且保留重试机会，付款确认后，调用方可以用同一 ID 再次提交。这里模拟单进程内的事件处理，未接入支付网关或事务外盒。实现和测试见 <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow" target="_blank" rel="noopener">Campus Checkout ↗</a>。</p>
+          <p>在三个事件 ID、两档付款金额的模型中，46 种提交历史对应这六种状态组合。要用一组固定的回调区分全部同状态历史，至少需要七项。每次测试都从独立副本开始，只看处理结果。</p>
+          <p>调用方可以在付款补到后重试先前错序的拒单。保存日志再恢复也要保留这种行为。比较 137,560 条四步以内的序列后，模拟器与独立规约在检查项上全部一致。另行注入“恢复后遗失退款”故障时，只有 12 条序列暴露差异。</p>
+          <p><a href="labs/checkout/index.html">亲手区分两段历史 →</a>　<a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">源码、证明与 SQLite 实验 ↗</a></p>
         </article>
 
         <article class="bento-card essay-card" id="article-bva-49-50-51" aria-labelledby="e3-title">
-          <span class="proj-eyebrow">Note 03 · Software Quality</span>
-          <h3 id="e3-title">用 49、50、51 检查边界条件</h3>
-          <p class="essay-lead">当批量导出上限为 50 条时，上界附近同时取 49、50、51 三点可一次性锁定余量计算、闭区间误写为开区间（<code>&lt; 50</code>）与超限放行三类常见偏移。</p>
+          <span class="proj-eyebrow">Boundary Atlas · 变异测试</span>
+          <h3 id="e3-title">只测 49、50、51，会漏掉哪些错误？</h3>
+          <p class="essay-lead">批量导出允许 1 至 50 条。把下界从 1 错写成 0，下面三条断言仍会全部通过。把测试点 49 换成 1，再加一个 0，就能看见上界附近观察不到的错误。</p>
           <figure class="mac-code">
             <figcaption class="mac-code-bar">
               <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2127,6 +2154,9 @@ assert export_status(49) == (True, 1, False)
 assert export_status(50) == (True, 0, True)
 assert export_status(51) == (False, 0, False)</code></pre>
           </figure>
+          <p>实验把 31 个代码修改按 0 至 100 上的完整输出合并成 29 类。检查全部三个返回值时，49、50、51 检出 26 类。只检查是否允许导出，原三点只能检出 9 类。</p>
+          <p>在这组变异规则下，0、1、50、51 是唯一的最小完整集。换一组错误，结论也会变。例如界面把不足两条的余量显示为零，只有输入 49 时才会发现问题。</p>
+          <p><a href="labs/boundary/index.html">比较 166,650 种三点组合 →</a>　<a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">源码与一般情形证明 ↗</a></p>
         </article>
       </div>
     </section>

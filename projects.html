@@ -41,7 +41,8 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 <h2 id="featured-title">精选作品</h2>
 <div class="grid">
 <article id="ranklab"><h3>RankLab</h3><p>同一套重排在 MovieLens 1M 全候选评测把 NDCG@10 从 0.26695 提到 0.28819，换成抽样候选后从 0.76598 降到 0.72407。</p><p>按全局时间切分训练、验证和测试。结果取 3 个种子、每个种子 1,486 名用户的均值。案例解释候选池、重排和离线结果的适用范围。</p><p><a href="./#article-rank-inversion">读案例</a> · <a href="./#ranklab">探索图表</a></p></article>
-<article id="checkout"><h3>Campus Checkout</h3><p>把校园外卖课程设计里的结账流程提炼为可执行的 Python 状态机，将订单履约与资金状态拆开。</p><p>单元测试覆盖拒单退款、重复事件、不同载荷复用事件 ID 和错序回调。公开仓库提供独立示例。</p><p><a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">源码与测试</a> · <a href="./#article-payment-acceptance">读设计笔记</a></p></article>
+<article id="checkout" data-keywords="SQLite 幂等 重放 退款"><h3>Campus Checkout</h3><p>两段历史都显示“已退款”，同一条回调却可能重放或报冲突。试选七个回调，区分全部 216 对同状态历史。</p><p>查看八种注入故障的最短反例、SQLite 并发与进程退出实验。</p><p><a href="labs/checkout/index.html">回调实验</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">源码与证明</a> · <a href="./#article-payment-acceptance">设计笔记</a></p></article>
+<article id="boundary" data-keywords="49 50 51 边界检查 边界值 变异测试 BVA"><h3>Boundary Atlas</h3><p>导出上限为 50 时，49、50、51 能检出 29 类变异中的 26 类。把 49 换成 1，能多检出两类。</p><p>自选输入与断言，逐个核对漏检原因，再与同预算的所有组合比较。</p><p><a href="labs/boundary/index.html">边界实验</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">源码与证明</a> · <a href="./#article-bva-49-50-51">边界笔记</a></p></article>
 </div>
 </section>
 <section id="apps" aria-labelledby="apps-title">

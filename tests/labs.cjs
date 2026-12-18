@@ -1,0 +1,93 @@
+"use strict";
+const assert = require("node:assert/strict");
+const {chromium} = require("playwright-core");
+const {pathToFileURL} = require("node:url");
+const path = require("node:path");
+const root = process.env.LAB_SITE || pathToFileURL(path.resolve(__dirname,"..") + path.sep).href;
+
+async function exercise(browser,width) {
+  const page = await browser.newPage({viewport:{width, height:860}, reducedMotion:"reduce"});
+  const errors = [];
+  page.setDefaultTimeout(6000);
+  page.on("pageerror", error => errors.push(String(error)));
+  const go = route => page.goto(new URL(route,root).href, {waitUntil:"domcontentloaded"});
+  const click = id => page.locator("#" + id).click();
+  const value = id => page.locator("#" + id).textContent();
+  const fits = async () => {
+    const pixels = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(pixels <= width, page.url() + " overflow " + pixels + " > " + width);
+  };
+
+  await go("labs/checkout/index.html");
+  assert.equal(await value("separated"),"214");
+  assert.equal(await page.locator("#pairs rect").count(),216);
+  await click("optimal");
+  assert.equal(await value("separated"),"216");
+  await page.locator('#probes [aria-label="B 拒单"]').click();
+  assert.equal(await value("separated"),"214");
+  assert.match(await value("advice"),/B 拒单/);
+  await click("clear");
+  assert.equal(await value("separated"),"0");
+  await click("six");
+  assert.equal(await value("separated"),"214");
+  assert.equal(await page.locator("#trace tbody tr").count(),4);
+  assert.match(await value("rarity"),/12 条/);
+  for (const opt of await page.locator("#fault option").all()) {
+    await page.selectOption("#fault", await opt.getAttribute("value"));
+    const n = await page.locator("#trace tbody tr").count();
+    assert.ok(n > 0 && n <= 4);
+    assert.match(await value("difference"),new RegExp("第 " + n + " 步"));
+    assert.equal(await page.locator("#trace td.warn").count(),1);
+  }
+  assert.equal(await page.locator("#exits tr").count(),10);
+  assert.equal(await page.locator("#races tr").count(),4);
+  await page.locator("details").evaluateAll(nodes => nodes.forEach(d => d.open=true));
+  await fits();
+
+  await page.locator('nav a[href*="boundary"]').click();
+  assert.equal(await value("score"),"26");
+  assert.equal(await page.locator("#matrix button").count(),29);
+  assert.match(await value("tail"),/244 种/);
+  await click("witness");
+  assert.equal(await value("score"),"28");
+  await page.locator('[data-suite="best"]').click();
+  assert.equal(await value("score"),"28");
+  await page.locator('[data-suite="minimum"]').click();
+  assert.equal(await value("score"),"29");
+  assert.match(await value("tail"),/4,082,925/);
+  await page.locator('[data-mode="allowed"]').click();
+  assert.equal(await value("score"),"12");
+  assert.equal(await page.locator("#matrix .blind").count(),17);
+  await page.locator('[data-suite="upper"]').click();
+  assert.equal(await value("score"),"9");
+  await page.locator('[data-mode="full"]').click();
+  await click("clear");
+  assert.equal(await value("score"),"0");
+  for (const n of [0,1,50,51,1]) {
+    await page.fill("#count",String(n));
+    await page.locator("#count").press("Enter");
+  }
+  assert.equal(await value("score"),"29");
+  assert.equal(await page.locator("#suite button").count(),4);
+  await page.locator('#suite [aria-label="移除输入 0"]').click();
+  assert.equal(await value("score"),"28");
+  await page.locator("#matrix button").filter({hasText:/^R10$/}).click();
+  assert.match(await value("inspect"),/R10/);
+  await page.locator("details").evaluateAll(nodes => nodes.forEach(d => d.open=true));
+  await fits();
+  await go("projects.html");
+  await page.fill("#project-search","49 50 51");
+  assert.equal(await page.locator("article:visible").count(),1);
+  assert.equal(await page.locator("article:visible").getAttribute("id"),"boundary");
+  assert.deepEqual(errors,[]);
+  await page.close();
+  console.log("Both studies passed at " + width + "px");
+}
+(async () => {
+  const browser = await chromium.launch({channel:"chrome", headless:true});
+  try {
+    for(const width of [1366,390,320]) await exercise(browser,width);
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {console.error(error); process.exitCode=1;});
