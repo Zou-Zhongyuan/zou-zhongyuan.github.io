@@ -2,6 +2,17 @@
 
 [Interactive experiment](https://zou-zhongyuan.github.io/labs/boundary/) · [Policy](boundary_check.py) · [Mutation engine](experiment.py) · [Results](results.json) · [Independent checks](test_experiment.py)
 
+<p align="center">
+  <a href="https://zou-zhongyuan.github.io/labs/boundary/film/">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./film/poster.jpg">
+      <img src="./film/preview.webp" alt="Boundary Atlas · 22-second project film. Select to play with sound." width="800">
+    </picture>
+  </a>
+  <br>
+  <a href="https://zou-zhongyuan.github.io/labs/boundary/film/"><strong>▶ Watch Boundary Atlas · 00:22</strong></a> &nbsp;·&nbsp; <a href="https://zou-zhongyuan.github.io/labs/boundary/film/boundary.mp4">MP4 · 1080p</a>
+</p>
+
 For a batch export limit of 50, the three upper probes detect **26 of 29 distinct faulty behaviors** when a test checks every output. All three survivors change the lower bound. Moving the probe at 49 to 1 raises the score to **28/29** at the same cost. Adding 0 then covers the final class. This conclusion depends on which faults we model.
 
 [![Detected classes for three sets of inputs, with full and permission-only assertions](scores.svg)](https://zou-zhongyuan.github.io/labs/boundary/)

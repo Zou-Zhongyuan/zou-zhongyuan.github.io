@@ -40,9 +40,9 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 <section id="featured" aria-labelledby="featured-title">
 <h2 id="featured-title">精选作品</h2>
 <div class="grid">
-<article id="ranklab"><h3>RankLab</h3><p>同一套重排在 MovieLens 1M 全候选评测把 NDCG@10 从 0.26695 提到 0.28819，换成抽样候选后从 0.76598 降到 0.72407。</p><p>按全局时间切分训练、验证和测试。结果取 3 个种子、每个种子 1,486 名用户的均值。案例解释候选池、重排和离线结果的适用范围。</p><p><a href="./#article-rank-inversion">读案例</a> · <a href="./#ranklab">探索图表</a></p></article>
+<article id="ranklab"><h3>RankLab</h3><p>同一套重排在 MovieLens 1M 全候选评测把 NDCG@10 从 0.26695 提到 0.28819，换成抽样候选后从 0.76598 降到 0.72407。</p><p>按全局时间切分训练、验证和测试。结果取 3 个种子、每个种子 1,486 名用户的均值。案例解释候选池、重排和离线结果的适用范围。</p><p><a href="./#article-rank-inversion">读案例</a> · <a href="./#ranklab">探索图表</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/ranklab/README.md">项目说明与短片 ↗</a></p></article>
 <article id="checkout" data-keywords="SQLite 幂等 重放 退款"><h3>Campus Checkout</h3><p>两段历史都显示“已退款”，同一条回调却可能重放或报冲突。试选七个回调，区分全部 216 对同状态历史。</p><p><a href="labs/checkout/index.html#systems">比较四个开源库的六种配置</a>，再看<a href="labs/checkout/index.html#retries">两个支付 SDK 如何重试</a>。</p><p><a href="labs/checkout/index.html">回调实验</a> · <a href="https://github.com/Zou-Zhongyuan/campus-checkout-workflow">源码与证明</a> · <a href="./#article-payment-acceptance">设计笔记</a></p></article>
-<article id="boundary" data-keywords="49 50 51 边界检查 边界值 变异测试 BVA"><h3>Boundary Atlas</h3><p>导出上限为 50 时，49、50、51 能检出 29 类变异中的 26 类。把 49 换成 1，能多检出两类。</p><p><a href="labs/boundary/index.html#field">把同一组输入带到历史代码中</a>，再看<a href="labs/boundary/index.html#projects">五个项目的原生测试结果</a>。</p><p><a href="labs/boundary/index.html">边界实验</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">源码与证明</a> · <a href="./#article-bva-49-50-51">边界笔记</a></p></article>
+<article id="boundary" data-keywords="49 50 51 边界检查 边界值 变异测试 BVA"><h3>Boundary Atlas</h3><p>导出上限为 50 时，49、50、51 能检出 29 类变异中的 26 类。把 49 换成 1，能多检出两类。</p><p><a href="labs/boundary/index.html#field">把同一组输入带到历史代码中</a>，再看<a href="labs/boundary/index.html#projects">五个项目的原生测试结果</a>。</p><p><a href="labs/boundary/index.html">边界实验</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/tree/main/labs/boundary">源码与证明</a> · <a href="./#article-bva-49-50-51">边界笔记</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/boundary/README.md">项目说明与短片 ↗</a></p></article>
 </div>
 </section>
 <section id="apps" aria-labelledby="apps-title">
@@ -58,16 +58,16 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(-
 <section id="prototypes" aria-labelledby="prototype-title">
 <h2 id="prototype-title">工程原型</h2>
 <div class="grid">
-<article id="memory"><h3>AgentMemoryLab</h3><p>68 道合成题对比 4 种记忆检索方法。用 LongMemEval_S 前 60 题的 2,913 个会话比较启发式和真实 tokenizer 计数。完整官方检索评测和端到端问答待完成。</p><p><a href="./#agentmemorylab">实验详情</a></p></article>
-<article id="workflow"><h3>ForgePilot</h3><p>演示预算控制、审批门禁和运行状态。完成前端构建，已有 20 项后端测试记录。执行轨迹来自模拟模型，真实模型、Docker 与 PostgreSQL 联调待完成。</p><p><a href="./#forgepilot">工作流详情</a></p></article>
-<article id="tools"><h3>ToolForge</h3><p>120 道有状态组合任务用参考策略和空动作反例核验评分流程。真实模型对照和训练待完成。</p><p><a href="./#toolforge">评测协议</a></p></article>
+<article id="memory"><h3>AgentMemoryLab</h3><p>68 道合成题对比 4 种记忆检索方法。用 LongMemEval_S 前 60 题的 2,913 个会话比较启发式和真实 tokenizer 计数。完整官方检索评测和端到端问答待完成。</p><p><a href="./#agentmemorylab">实验详情</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/agentmemorylab/README.md">项目说明与短片 ↗</a></p></article>
+<article id="workflow"><h3>ForgePilot</h3><p>演示预算控制、审批门禁和运行状态。完成前端构建，已有 20 项后端测试记录。执行轨迹来自模拟模型，真实模型、Docker 与 PostgreSQL 联调待完成。</p><p><a href="./#forgepilot">工作流详情</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/forgepilot/README.md">项目说明与短片 ↗</a></p></article>
+<article id="tools"><h3>ToolForge</h3><p>120 道有状态组合任务用参考策略和空动作反例核验评分流程。真实模型对照和训练待完成。</p><p><a href="./#toolforge">评测协议</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/toolforge/README.md">项目说明与短片 ↗</a></p></article>
 </div>
 </section>
 <section id="research" aria-labelledby="research-title">
 <h2 id="research-title">研究记录</h2>
 <div class="grid">
-<article><h3>软件工程智能体综述</h3><p>未投稿草稿包含筛选账本和 21 条纳入记录。全文核验覆盖部分条目，独立双人筛选待完成。</p><p><a href="./#agent-review">综述详情</a></p></article>
-<article><h3>技术与岗位调研</h3><p>2026 年 11 月 18 日的调研快照，覆盖 46 条岗位核验记录与 6 个技术主题。</p><p><a href="./#career-research">调研详情</a></p></article>
+<article><h3>软件工程智能体综述</h3><p>未投稿草稿包含筛选账本和 21 条纳入记录。全文核验覆盖部分条目，独立双人筛选待完成。</p><p><a href="./#agent-review">综述详情</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/agent-review/README.md">项目说明与短片 ↗</a></p></article>
+<article><h3>技术与岗位调研</h3><p>2026 年 11 月 18 日的调研快照，覆盖 46 条岗位核验记录与 6 个技术主题。</p><p><a href="./#career-research">调研详情</a> · <a href="https://github.com/Zou-Zhongyuan/zou-zhongyuan.github.io/blob/main/labs/career-research/README.md">项目说明与短片 ↗</a></p></article>
 </div>
 </section>
 </main>

@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.200
+AgentMemoryLab · How much memory fits in 800 tokens?
+
+00:00:04.200 --> 00:00:06.350
+BM25 · The retrieved text averages 782.5 tokens.
+
+00:00:06.350 --> 00:00:08.250
+JSON takes the total above the budget.
+
+00:00:08.250 --> 00:00:12.320
+Chat formatting brings the mean to 1,153.3 tokens.
+
+00:00:12.320 --> 00:00:14.800
+Trim based on the complete input instead.
+
+00:00:14.800 --> 00:00:17.710
+The mean now fits at 772 tokens.
+
+00:00:17.710 --> 00:00:22.000
+Scan to explore memory budgets.

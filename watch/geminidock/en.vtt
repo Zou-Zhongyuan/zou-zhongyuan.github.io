@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.400
+GeminiDock · An enhanced fork for Apple silicon Macs.
+
+00:00:04.400 --> 00:00:07.300
+Dispatch tasks to the local Gemini app via CLI or MCP.
+
+00:00:07.300 --> 00:00:10.200
+Keep your window, keyboard and mouse free.
+
+00:00:10.200 --> 00:00:15.400
+Run up to 15 tasks in a directory.
+Check each by its task ID.
+
+00:00:15.400 --> 00:00:19.700
+Each task writes its own result file.
+
+00:00:19.700 --> 00:00:24.000
+Scan to view the enhanced fork of GeminiDock.

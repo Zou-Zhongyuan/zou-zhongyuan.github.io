@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.300
+ForgePilot · Is this the same patch you approved?
+
+00:00:04.300 --> 00:00:06.000
+Check the commit ID. Only the prefix is shown.
+
+00:00:06.000 --> 00:00:08.840
+An outdated approval is rejected.
+
+00:00:08.840 --> 00:00:12.700
+When the commit matches, approval goes through.
+
+00:00:12.700 --> 00:00:15.300
+Model calls also have a limit.
+
+00:00:15.300 --> 00:00:17.900
+Stop the simulated run at 20 calls.
+
+00:00:17.900 --> 00:00:22.000
+ForgePilot · Scan to explore the simulated workflow.

@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+With a limit of 50, do you only test 49, 50 and 51?
+
+00:00:04.000 --> 00:00:08.390
+These inputs miss three lower-bound fault classes.
+
+00:00:08.390 --> 00:00:12.690
+Replace 49 with 1. Now 28 of 29 classes are detected.
+
+00:00:12.690 --> 00:00:17.770
+Add 0 to catch all 29 in this model
+when checking every output.
+
+00:00:17.770 --> 00:00:22.000
+Boundary Atlas · Test both ends of the range.

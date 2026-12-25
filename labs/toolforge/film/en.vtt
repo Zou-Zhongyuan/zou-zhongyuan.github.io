@@ -1,0 +1,20 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.220
+ToolForge · Can the evaluator pass its own test?
+
+00:00:04.220 --> 00:00:08.730
+Reference policy · All 120 controlled tasks pass.
+
+00:00:08.730 --> 00:00:13.300
+No-action control · None pass.
+
+00:00:13.300 --> 00:00:15.300
+Replay 1,980 traces. Does the score change?
+
+00:00:15.300 --> 00:00:17.900
+Zero metric drift in this offline check.
+No live model comparison yet.
+
+00:00:17.900 --> 00:00:22.000
+Scan to read the evaluation protocol.

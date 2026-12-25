@@ -1,0 +1,23 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.450
+RankLab · Does the candidate pool change the winner?
+
+00:00:04.450 --> 00:00:07.000
+MovieLens 1M · NDCG@10
+Full candidate pool, 1,486 users per seed.
+
+00:00:07.000 --> 00:00:09.550
+HistGBDT reranking leads.
+
+00:00:09.550 --> 00:00:14.560
+Switch to Sampled-100. The baseline pulls ahead.
+
+00:00:14.560 --> 00:00:17.200
+Reranking vs. baseline changes from +7.96% to −5.47%.
+
+00:00:17.200 --> 00:00:19.850
+The pool can reverse the offline result.
+
+00:00:19.850 --> 00:00:24.000
+Scan to switch candidate pools yourself.
